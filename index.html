@@ -170,6 +170,7 @@ const SETTINGS = {
   revealMs: 3200,         // скільки крутиться карусель кіз перед результатом (мс)
   cheers: { half: "", last: "Останнє питання!" },
   share: "Моя коза в 2027 році:",
+  link: "https://deniztuna2003.github.io/koza-2027/",   // адреса тесту для листівки й посилання
   /* ФОНОВА МУЗИКА: вимкнена на старті, кожен вмикає собі кнопкою.
      musicUrl: "" — грає вбудований «Щедрик» (М. Леонтович, 1916, суспільне надбання).
      Щоб поставити запис: поклади mp3 (Public Domain або CC0) поруч і впиши назву. */
@@ -506,7 +507,7 @@ function renderRes() {
     <p class="msg" id="msg" aria-live="polite"></p>
     <button class="link again2" data-act="again">Пройти ще раз</button>`;
   confetti(); sfx.win(); buzz();
-  card = null; cardP = fetch(full(k)).then(r => r.ok ? r.blob() : null).then(b => (card = b)).catch(() => null);
+  card = null; cardP = fetch(full(k)).then(r => r.ok ? r.blob() : null).then(makeCard).then(b => (card = b)).catch(() => null);
 }
 function renderGal() {
   app.innerHTML = `<div class="top"><button class="link" data-act="home">← На старт</button></div>
@@ -517,6 +518,30 @@ function renderGal() {
 
 /* ---------- поділитися картинкою ---------- */
 let card = null, cardP = null, cardURL = "";
+const LINK = SETTINGS.link || location.href.split(/[?#]/)[0];
+const shareText = () => `${SETTINGS.share} ${st.last}! Дізнайся свою: ${LINK}`;
+/* Листівка: картинка кози + смужка з адресою тесту внизу, щоб посилання не губилось */
+async function makeCard(b) {
+  if (!b) return null;
+  try {
+    const u = URL.createObjectURL(b), im = new Image();
+    await new Promise((ok, bad) => { im.onload = ok; im.onerror = bad; im.src = u; });
+    try { await document.fonts.load("600 40px Unbounded"); await document.fonts.load("700 30px Manrope"); } catch (e) {}
+    const W = im.naturalWidth, H = im.naturalHeight, S = Math.round(W * 0.15);
+    const c = document.createElement("canvas"); c.width = W; c.height = H + S;
+    const x = c.getContext("2d");
+    x.drawImage(im, 0, 0); URL.revokeObjectURL(u);
+    const gr = x.createLinearGradient(0, H, 0, H + S); gr.addColorStop(0, "#7a1426"); gr.addColorStop(1, "#4a0a16");
+    x.fillStyle = gr; x.fillRect(0, H, W, S);
+    x.fillStyle = "#f5c518"; x.fillRect(0, H, W, Math.max(3, W * 0.005));
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = "#f5c518"; x.font = `600 ${Math.round(S * 0.27)}px Unbounded, system-ui, sans-serif`;
+    x.fillText("Дізнайся, яка ти коза в 2027:", W / 2, H + S * 0.36);
+    x.fillStyle = "#fff"; x.font = `700 ${Math.round(S * 0.25)}px Manrope, system-ui, sans-serif`;
+    x.fillText(LINK.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, H + S * 0.72);
+    return await new Promise(ok => c.toBlob(r => ok(r || b), "image/jpeg", 0.9));
+  } catch (e) { return b; }
+}
 const ov = document.createElement("div"); ov.className = "ov"; ov.hidden = true; document.body.appendChild(ov);
 function showCard(note) {
   const go = b => {
@@ -524,7 +549,7 @@ function showCard(note) {
     if (cardURL) URL.revokeObjectURL(cardURL); cardURL = URL.createObjectURL(b);
     ov.innerHTML = `<img src="${cardURL}" alt="Мій результат: ${esc(st.last)}">
       <p>${esc(note || "Натисни на картинку й утримуй, щоб зберегти її або надіслати.")}</p>
-      <div class="row"><button class="big" data-ov="copy">Копіювати</button>${window.claude ? "" : `<a class="big" href="${cardURL}" download="koza.jpg">Зберегти</a>`}</div>
+      <div class="row"><button class="big" data-ov="copy">Копіювати картинку</button><button class="big" data-ov="link">Копіювати посилання</button>${window.claude ? "" : `<a class="big" href="${cardURL}" download="koza.jpg">Зберегти</a>`}</div>
       <button class="big ghost" data-ov="close">Закрити</button>`;
     ov.hidden = false;
   };
@@ -535,23 +560,32 @@ ov.addEventListener("click", e => {
   if (b.dataset.ov === "close") { ov.hidden = true; sfx.back(); return; }
   sfx.tap(5);
   const p = ov.querySelector("p"), no = () => { p.textContent = "Копіювання тут не спрацювало. Натисни на картинку й утримуй, щоб зберегти."; };
+  if (b.dataset.ov === "link") {
+    const t = shareText(), done = () => { p.textContent = "Посилання скопійовано. Встав його в чат разом із картинкою!"; };
+    const old = () => { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); ok ? done() : (p.textContent = t); };
+    try { navigator.clipboard.writeText(t).then(done).catch(old); } catch (x) { old(); }
+    return;
+  }
   try {
     const png = (card ? Promise.resolve(card) : cardP).then(b => new Promise((ok, bad) => {   // буфер обміну приймає лише PNG
       const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext("2d").drawImage(im, 0, 0); c.toBlob(x => x ? ok(x) : bad(), "image/png"); }; im.onerror = bad; im.src = cardURL;
     }));
-    navigator.clipboard.write([new ClipboardItem({ "image/png": png })]).then(() => { p.textContent = "Картинку скопійовано. Встав її в чат колегам!"; }).catch(no);
+    const ok = () => { p.textContent = "Картинку скопійовано, адреса тесту є на ній. Встав її в чат колегам!"; };
+    const txt = new Blob([shareText()], { type: "text/plain" });
+    navigator.clipboard.write([new ClipboardItem({ "image/png": png, "text/plain": txt })]).then(ok)
+      .catch(() => navigator.clipboard.write([new ClipboardItem({ "image/png": png })]).then(ok).catch(no));
   } catch (x) { no(); }
 });
 function share() {
-  const text = `${SETTINGS.share} ${st.last}`;
-  if (card && navigator.canShare) {
+  const text = shareText(), fail = e => { if (!e || e.name !== "AbortError") showCard(); };
+  if (card && navigator.canShare) {   // телефон: картинка + текст із посиланням
     const file = new File([card], "koza.jpg", { type: card.type || "image/jpeg" });
-    if (navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: SETTINGS.title, text }).catch(e => { if (!e || e.name !== "AbortError") showCard(); });
-      return;
-    }
+    if (navigator.canShare({ files: [file], text })) { navigator.share({ files: [file], title: SETTINGS.title, text }).catch(fail); return; }
   }
-  showCard();
+  if (navigator.share && /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)) {   // файл не підтримується: хоча б текст із посиланням
+    navigator.share({ title: SETTINGS.title, text: `${SETTINGS.share} ${st.last}! Дізнайся свою:`, url: LINK }).catch(fail); return;
+  }
+  showCard();   // комп'ютер: вікно з кнопками «Копіювати картинку» і «Копіювати посилання»
 }
 
 /* ---------- дії ---------- */
