@@ -28,16 +28,22 @@ h1{font:800 clamp(26px,min(4.5vw,7vh),68px)/1.05 Unbounded,sans-serif;margin:0}
 .card.lead{background:var(--gold);color:var(--ink);box-shadow:0 0 50px rgba(255,211,77,.7)}
 .ch{display:flex;align-items:baseline;justify-content:space-between;gap:1vw}
 .card h2{font:800 clamp(15px,3vh,36px)/1.1 Unbounded,sans-serif;margin:0}
-.num{font:800 clamp(24px,5vh,60px)/1 Unbounded,sans-serif}
-.bar{height:1vh;min-height:6px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;flex:none}
+.num{font:800 clamp(22px,4.5vh,56px)/1 Unbounded,sans-serif}
+.bar{height:.7vh;min-height:5px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;flex:none}
 .card.lead .bar{background:rgba(42,14,20,.15)}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.9,.3,1.1)}
 .card.lead .bar i{background:var(--ink)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4vh;font-weight:700;font-size:clamp(12px,2vh,26px);line-height:1.2;min-height:0}
-.list li{display:flex;justify-content:space-between;gap:1vw;white-space:nowrap}
-.list li span:first-child{overflow:hidden;text-overflow:ellipsis}
+.list li{display:flex;align-items:center;gap:.7vw;white-space:nowrap}
+.list li img{width:2.9vh;height:2.9vh;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;flex:none}
+.list li span:first-child{flex:1}
+.list li.new{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{opacity:0;transform:translateX(-30px) scale(.8)}60%{opacity:1}}
+.card.bump .num{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.empty{opacity:.6;font-size:2vh;font-weight:600}
+.list li span{overflow:hidden;text-overflow:ellipsis}
 .list li b{min-width:2ch;text-align:right}
-.list li.z{opacity:.55}
 .note{margin:0;font-size:1.5vh;opacity:.75;text-align:center}
 </style>
 </head>
@@ -61,27 +67,41 @@ const GROUPS = {
   E: { name: "Імпровізаторка", goats: ["Коза-Авантюристка", "Коза-Імпровізаторка", "Коза-Ніндзя", "Коза-Заміна", "Коза «Я так і знала»"] },
   F: { name: "Яскрава", goats: ["Коза-Мільйонерка", "Коза-Тусовщиця", "Коза-Оскар", "Коза-Телефоністка", "Коза без фільтрів", "Коза-Драма"] }
 };
+const IMG = { "Коза-Бос": "bos", "Коза-Наглядачка": "nahliadachka", "Коза-Педантка": "pedantka", "Коза-Останнє Слово": "ostannie-slovo", "Коза-Панікерка": "panikerka", "Коза-Хаос": "khaos", "Коза-Дедлайн": "dedlain", "Коза-Я-Все-Встигну": "ya-vse-vstyhnu", "Коза-Непосидюча": "neposydiucha", "Коза-Кавоманка": "kavomanka", "Коза-Дзен": "dzen", "Коза-Антистрес": "antystres", "Коза-Сплюшка": "spliushka", "Коза-Відпустка": "vidpustka", "Коза-Оптимістка": "optymistka", "Коза-Ракета": "raketa", "Коза-Генераторка": "heneratorka", "Коза-Винахідниця": "vynakhidnytsia", "Коза-Режисерка": "rezhyserka", "Коза «А давайте конкурс»": "davaite-konkurs", "Коза-Авантюристка": "avantiurystka", "Коза-Імпровізаторка": "improvizatorka", "Коза-Ніндзя": "nindzia", "Коза-Заміна": "zamina", "Коза «Я так і знала»": "ya-tak-i-znala", "Коза-Мільйонерка": "milionerka", "Коза-Тусовщиця": "tusovshchytsia", "Коза-Оскар": "oskar", "Коза-Телефоністка": "telefonistka", "Коза без фільтрів": "bez-filtriv", "Коза-Драма": "drama" };
+let prev = {};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const grid = document.getElementById("grid");
 function show(groups, goats, total, demo) {
   const max = Math.max(1, ...Object.values(groups));
   grid.innerHTML = Object.entries(GROUPS).map(([g, G]) => {
-    const v = groups[g] || 0, rows = G.goats.map(n => [n, goats[n] || 0]).sort((a, b) => b[1] - a[1]);
-    return `<div class="card${v === max && v > 0 ? " lead" : ""}"><div class="ch"><h2>${esc(G.name)}</h2><div class="num">${v}</div></div>
+    const v = groups[g] || 0, rows = G.goats.map(n => [n, goats[n] || 0]).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
+    const bump = (prev["g" + g] || 0) !== v && v > 0;
+    return `<div class="card${v === max && v > 0 ? " lead" : ""}${bump ? " bump" : ""}"><div class="ch"><h2>${esc(G.name)}</h2><div class="num">${v}</div></div>
       <div class="bar"><i style="width:${(v / max) * 100}%"></i></div>
-      <ul class="list">${rows.map(([n, c]) => `<li class="${c ? "" : "z"}"><span>${esc(n)}</span><b>${c}</b></li>`).join("")}</ul></div>`;
+      <ul class="list">${rows.length ? rows.map(([n, c]) => `<li class="${(prev[n] || 0) !== c ? "new" : ""}"><img src="kozy/${IMG[n] || ""}_mini.jpg" alt=""><span>${esc(n)}</span><b>${c}</b></li>`).join("") : `<li class="empty">Ще ніхто</li>`}</ul></div>`;
   }).join("");
+  prev = { ...goats }; Object.keys(groups).forEach(g => prev["g" + g] = groups[g]);
   document.getElementById("total").innerHTML = `Пройшли тест: <b>${total}</b>`;
-  document.getElementById("note").textContent = demo ? "Це демо-цифри: лічильник ще не підключено." : "Оновлюється саме. Імен і відповідей тут немає, лише кількість кіз.";
+  document.getElementById("note").textContent = demo ? "Демо: результати приходять по одному, як це буде на корпоративі. Справжній лічильник ще не підключено." : "Оновлюється саме. Імен і відповідей тут немає, лише кількість кіз.";
+}
+const DEMO = !COUNTER_URL || /[?&]demo/.test(location.search);
+const sim = { groups: {}, goats: {}, total: 0 };
+const ALLG = Object.entries(GROUPS).flatMap(([g, G]) => G.goats.map(n => [g, n]));
+const W8 = ALLG.map(() => 0.3 + Math.random());   // одні кози випадають частіше
+function simStep() {
+  let r = Math.random() * W8.reduce((a, b) => a + b), k = 0;
+  while ((r -= W8[k]) > 0) k++;
+  const [g, n] = ALLG[k];
+  sim.groups[g] = (sim.groups[g] || 0) + 1; sim.goats[n] = (sim.goats[n] || 0) + 1; sim.total++;
+  show(sim.groups, sim.goats, sim.total, true);
+  if (sim.total < 60) setTimeout(simStep, 900 + Math.random() * 900);
+  else setTimeout(() => { sim.groups = {}; sim.goats = {}; sim.total = 0; prev = {}; show({}, {}, 0, true); setTimeout(simStep, 2000); }, 6000);
 }
 async function load() {
-  if (!COUNTER_URL) {   // демо, поки лічильник не підключено
-    const goats = {}, groups = {}; let t = 0, s = 7;
-    Object.entries(GROUPS).forEach(([g, G]) => { groups[g] = 0; G.goats.forEach(n => { s = (s * 37 + 11) % 97; const c = s % 4; goats[n] = c; groups[g] += c; t += c; }); });
-    show(groups, goats, t, true); return;
-  }
+  if (DEMO) return;
   try { const r = await fetch(COUNTER_URL); const j = await r.json(); show(j.groups || {}, j.goats || {}, j.total || 0, false); } catch (e) {}
 }
+if (DEMO) { show({}, {}, 0, true); setTimeout(simStep, 1200); }
 load(); setInterval(load, 5000);
 
 const cv = document.getElementById("snow"), cx = cv.getContext("2d");
