@@ -3,50 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Яка ти коза в 2027? Підсумок залу</title>
-<meta name="claude:search" content="A big-screen live tally for a New Year goat personality quiz: six groups of goat characters with a count and a bar each, the leading group glowing gold, on a deep red background with falling snow. Like a live poll results screen for a projector.">
+<title>Яка ти коза в 2027? Екран для залу</title>
+<meta name="claude:search" content="A projector screen for a New Year goat personality quiz: a big title goat picture, the title and a large QR code that opens the quiz, on a deep red background with falling snow.">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#b3122e;--gold:#ffd34d;--ink:#2a0e14}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#fff;font:18px/1.4 Manrope,system-ui,sans-serif;height:100vh;overflow:hidden}
+body{margin:0;background:radial-gradient(ellipse at 30% 40%,#d0213f 0%,var(--bg) 45%,#7a0b1f 100%);color:#fff;font:18px/1.4 Manrope,system-ui,sans-serif;height:100vh;overflow:hidden}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-main{position:relative;z-index:1;max-width:1800px;margin:0 auto;padding:2.5vh 2.5vw;display:flex;flex-direction:column;gap:2vh;height:100vh}
-header{display:flex;align-items:center;gap:3vw}
-header img{width:15vh;aspect-ratio:1;border-radius:24px;border:5px solid #fff;object-fit:cover}
-.hd{flex:1}
-.qr{text-align:center;width:19vh;flex:none}
-.qrbox{background:#fff;border-radius:18px;padding:1vh;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 0 40px rgba(255,211,77,.6)}
-.qrbox img{width:100%;height:100%;border:0;border-radius:0;object-fit:contain}
-.qrbox span{color:#2a0e14;font-weight:700;font-size:16px;padding:8px}
-.qr p{margin:.6vh 0 0;font-weight:700;font-size:1.7vh;line-height:1.2;color:var(--gold)}
-h1{font:800 clamp(26px,min(4.5vw,7vh),68px)/1.05 Unbounded,sans-serif;margin:0}
-.total{font-size:2.6vh;opacity:.9;margin-top:.8vh}
-.total b{color:var(--gold);font-size:1.4em}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2vh 1.6vw}
-.card{background:rgba(255,255,255,.13);border-radius:22px;padding:1.5vh 1.3vw;display:flex;flex-direction:column;gap:.9vh;min-height:0;overflow:hidden;transition:background .5s,box-shadow .5s}
-.card.lead{background:var(--gold);color:var(--ink);box-shadow:0 0 50px rgba(255,211,77,.7)}
-.ch{display:flex;align-items:baseline;justify-content:space-between;gap:1vw}
-.card h2{font:800 clamp(15px,3vh,36px)/1.1 Unbounded,sans-serif;margin:0}
-.num{font:800 clamp(22px,4.5vh,56px)/1 Unbounded,sans-serif}
-.bar{height:.7vh;min-height:5px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;flex:none}
-.card.lead .bar{background:rgba(42,14,20,.15)}
-.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.9,.3,1.1)}
-.card.lead .bar i{background:var(--ink)}
-.list{list-style:none;margin:.2vh 0 0;padding:0;display:flex;flex-direction:column;gap:calc(.8vh * var(--s,1));font-weight:700;font-size:calc(clamp(13px,3.3vh,40px) * var(--s,1));line-height:1.15;min-height:0}
-.list li{display:flex;align-items:center;gap:.7vw;white-space:nowrap}
-.list li img{width:calc(4.4vh * var(--s,1));height:calc(4.4vh * var(--s,1));background:#fff;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;flex:none}
-.list li span{flex:1}
-.list li b{font-size:1.1em}
-.list li.new{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{0%{opacity:0;transform:translateX(-30px) scale(.8)}60%{opacity:1}}
-.card.bump .num{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
-@keyframes bump{40%{transform:scale(1.35)}}
-.empty{opacity:.6;font-size:2.2vh;font-weight:600;grid-column:1/-1}
-.list li span{overflow:hidden;text-overflow:ellipsis}
-.list li b{min-width:2ch;text-align:right}
-.note{margin:0;font-size:1.5vh;opacity:.75;text-align:center}
+main{position:relative;z-index:1;height:100vh;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:6vw;padding:4vh 4vw}
+.cover{height:min(84vh,46vw);aspect-ratio:1;border-radius:36px;border:8px solid #fff;object-fit:cover;box-shadow:0 0 80px rgba(255,211,77,.55),0 20px 50px rgba(0,0,0,.35);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-1.6vh) rotate(-1deg)}}
+.side{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3vh}
+h1{font:800 clamp(28px,min(4.6vw,8vh),96px)/1.05 Unbounded,sans-serif;margin:0;max-width:34vw;text-shadow:0 4px 0 rgba(0,0,0,.18)}
+.qrbox{background:#fff;border-radius:28px;padding:2.2vh;width:min(44vh,30vw);aspect-ratio:1;display:grid;place-items:center;box-shadow:0 0 70px rgba(255,211,77,.75);animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 110px rgba(255,211,77,1)}}
+.qrbox img{width:100%;height:100%;object-fit:contain}
+.qrbox span{color:var(--ink);font-weight:700}
+.cap{margin:0;font:600 clamp(16px,3.4vh,44px)/1.2 Unbounded,sans-serif;color:var(--gold)}
+.url{margin:-1.6vh 0 0;font-weight:700;font-size:clamp(14px,2.4vh,30px);opacity:.9}
 .rst{position:fixed;right:1.5vw;bottom:1.5vh;z-index:5;background:rgba(0,0,0,.35);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font:700 15px Manrope,sans-serif;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);z-index:5;background:#fff;color:var(--ink);border-radius:999px;padding:10px 22px;font-weight:700}
+.toast[hidden]{display:none}
 .dlg{position:fixed;inset:0;z-index:6;background:rgba(20,4,8,.8);display:grid;place-items:center}
 .dlg[hidden]{display:none}
 .dlg form{background:#fff;color:var(--ink);border-radius:24px;padding:28px;width:min(92vw,440px);display:grid;gap:14px;font-size:18px}
@@ -56,90 +34,52 @@ h1{font:800 clamp(26px,min(4.5vw,7vh),68px)/1.05 Unbounded,sans-serif;margin:0}
 .dlg button{flex:1;font:700 17px Manrope,sans-serif;padding:12px;border-radius:999px;border:0;cursor:pointer;min-height:48px}
 .dlg .go{background:var(--bg);color:#fff}.dlg .no{background:#eee;color:var(--ink)}
 .dlg p{margin:0;font-size:15px;color:#7a5a60;min-height:20px}
+@media (max-aspect-ratio:1/1){main{grid-template-columns:1fr;gap:3vh}.cover{height:38vh}h1{max-width:90vw}.qrbox{width:34vh}}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <button class="rst" id="rst" hidden>Скинути результати</button>
+<div class="toast" id="toast" hidden></div>
 <div class="dlg" id="dlg" hidden><form id="rform">
   <b>Точно скинути?</b>
-  <span>Усі результати на цьому екрані й у таблиці зникнуть. Повернути їх не можна.</span>
+  <span>Усі результати в таблиці зникнуть. Повернути їх не можна.</span>
   <input type="password" id="rkey" placeholder="Секретне слово" autocomplete="off">
   <p id="rmsg"></p>
   <div class="row"><button type="button" class="no" id="rno">Скасувати</button><button type="submit" class="go">Скинути</button></div>
 </form></div>
 <main>
-  <header><img src="kozy/tytul.jpg" alt=""><div class="hd"><h1>Яка ти коза в 2027?</h1><div class="total" id="total"></div></div>
-    <div class="qr"><div class="qrbox"><img id="qr" src="qr.png" alt="QR-код тесту" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>QR-код з'явиться тут</span></div><p>Скануй і дізнайся, яка ти коза</p></div></header>
-  <div class="grid" id="grid"></div>
-  <p class="note" id="note"></p>
+  <img class="cover" src="kozy/tytul.jpg" alt="">
+  <div class="side">
+    <h1>Яка ти коза в 2027?</h1>
+    <div class="qrbox"><img src="qr.png" alt="QR-код тесту" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>QR-код з'явиться тут</span></div>
+    <p class="cap">Скануй і дізнайся, яка ти коза</p>
+    <p class="url">deniztuna2003.github.io/koza-2027</p>
+  </div>
 </main>
 <script>
 {
-/* Адреса того самого веб-застосунку Google Apps Script, що й у тесті (counterUrl). */
+/* Адреса таблиці-лічильника (Google Apps Script), та сама, що в тесті. Результати на екран не виводяться,
+   тут лише прихована кнопка скидання: zal.html?admin або zal.html#admin. Секретне слово перевіряє таблиця. */
 const COUNTER_URL = "https://script.google.com/macros/s/AKfycbwZTp1v8aTeMKktTBTJoix0NERS7Oz7qRrl-ETwnSJkothsSHDYtIHSOWe-HcegSkS3AQ/exec";
-const GROUPS = {
-  A: { name: "Керівна", goats: ["Коза-Бос", "Коза-Наглядачка", "Коза-Педантка", "Коза-Останнє Слово"] },
-  B: { name: "Енергійна", goats: ["Коза-Панікерка", "Коза-Хаос", "Коза-Дедлайн", "Коза-Я-Все-Встигну", "Коза-Непосидюча", "Коза-Кавоманка"] },
-  C: { name: "Спокійна", goats: ["Коза-Дзен", "Коза-Антистрес", "Коза-Сплюшка", "Коза-Відпустка", "Коза-Оптимістка"] },
-  D: { name: "Ідейна", goats: ["Коза-Ракета", "Коза-Генераторка", "Коза-Винахідниця", "Коза-Режисерка", "Коза «А давайте конкурс»"] },
-  E: { name: "Імпровізаторка", goats: ["Коза-Авантюристка", "Коза-Імпровізаторка", "Коза-Ніндзя", "Коза-Заміна", "Коза «Я так і знала»"] },
-  F: { name: "Яскрава", goats: ["Коза-Мільйонерка", "Коза-Тусовщиця", "Коза-Оскар", "Коза-Телефоністка", "Коза без фільтрів", "Коза-Драма"] }
-};
-const IMG = { "Коза-Бос": "bos", "Коза-Наглядачка": "nahliadachka", "Коза-Педантка": "pedantka", "Коза-Останнє Слово": "ostannie-slovo", "Коза-Панікерка": "panikerka", "Коза-Хаос": "khaos", "Коза-Дедлайн": "dedlain", "Коза-Я-Все-Встигну": "ya-vse-vstyhnu", "Коза-Непосидюча": "neposydiucha", "Коза-Кавоманка": "kavomanka", "Коза-Дзен": "dzen", "Коза-Антистрес": "antystres", "Коза-Сплюшка": "spliushka", "Коза-Відпустка": "vidpustka", "Коза-Оптимістка": "optymistka", "Коза-Ракета": "raketa", "Коза-Генераторка": "heneratorka", "Коза-Винахідниця": "vynakhidnytsia", "Коза-Режисерка": "rezhyserka", "Коза «А давайте конкурс»": "davaite-konkurs", "Коза-Авантюристка": "avantiurystka", "Коза-Імпровізаторка": "improvizatorka", "Коза-Ніндзя": "nindzia", "Коза-Заміна": "zamina", "Коза «Я так і знала»": "ya-tak-i-znala", "Коза-Мільйонерка": "milionerka", "Коза-Тусовщиця": "tusovshchytsia", "Коза-Оскар": "oskar", "Коза-Телефоністка": "telefonistka", "Коза без фільтрів": "bez-filtriv", "Коза-Драма": "drama" };
-let prev = {};
-function fit() {   // якщо список не влазить у картку — зменшуємо шрифт і картинки, поки не влізе
-  document.querySelectorAll(".card").forEach(c => {
-    const l = c.querySelector(".list"); let s = 1; l.style.setProperty("--s", 1);
-    while (c.scrollHeight > c.clientHeight + 1 && s > 0.45) { s -= 0.05; l.style.setProperty("--s", s); }
-  });
-}
-addEventListener("resize", () => fit());
-const PRELOAD = Object.values(IMG).map(i => { const im = new Image(); im.src = `kozy/${i}_mini.jpg`; return im; });   // щоб картинки не блимали
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const grid = document.getElementById("grid");
-function show(groups, goats, total) {
-  const max = Math.max(1, ...Object.values(groups));
-  grid.innerHTML = Object.entries(GROUPS).map(([g, G]) => {
-    const v = groups[g] || 0, rows = G.goats.map(n => [n, goats[n] || 0]).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
-    const bump = (prev["g" + g] || 0) !== v && v > 0;
-    return `<div class="card${v === max && v > 0 ? " lead" : ""}${bump ? " bump" : ""}"><div class="ch"><h2>${esc(G.name)}</h2><div class="num">${v}</div></div>
-      <div class="bar"><i style="width:${(v / max) * 100}%"></i></div>
-      <ul class="list">${rows.length ? rows.map(([n, c]) => `<li class="${(prev[n] || 0) !== c ? "new" : ""}"><img src="kozy/${IMG[n] || ""}_mini.jpg" alt=""><span>${esc(n.replace(/^Коза[- ]?/, "").replace(/^без/, "Без"))}</span><b>${c}</b></li>`).join("") : `<li class="empty">Ще ніхто</li>`}</ul></div>`;
-  }).join("");
-  fit();
-  prev = { ...goats }; Object.keys(groups).forEach(g => prev["g" + g] = groups[g]);
-  document.getElementById("total").innerHTML = `Пройшли тест: <b>${total}</b>`;
-  document.getElementById("note").textContent = LIVE ? "Оновлюється саме. Імен і відповідей тут немає, лише кількість кіз." : "Лічильник ще не підключено, тому тут поки нулі.";
-}
-const LIVE = !!COUNTER_URL;   // без адреси лічильника екран показує нулі
-/* Кнопка скидання: видно лише за адресою з ?admin (напр. zal.html?admin).
-   Секретне слово не зберігається тут: його перевіряє Google Таблиця (див. lichylnyk.gs). */
 const ADMIN = /[?&]admin/.test(location.search) || location.hash === "#admin";
-const rst = document.getElementById("rst"), dlg = document.getElementById("dlg"), rmsg = document.getElementById("rmsg"), rkey = document.getElementById("rkey");
+const rst = document.getElementById("rst"), dlg = document.getElementById("dlg"), rmsg = document.getElementById("rmsg"), rkey = document.getElementById("rkey"), toast = document.getElementById("toast");
 if (ADMIN) rst.hidden = false;
-rst.onclick = () => { rmsg.textContent = LIVE ? "" : "Лічильник ще не підключено, скидати нічого."; rkey.value = ""; rkey.hidden = !LIVE; dlg.hidden = false; if (LIVE) rkey.focus(); };
+rst.onclick = () => { rmsg.textContent = ""; rkey.value = ""; dlg.hidden = false; rkey.focus(); };
 document.getElementById("rno").onclick = () => { dlg.hidden = true; };
 document.getElementById("rform").onsubmit = async e => {
   e.preventDefault();
-  if (!LIVE) { dlg.hidden = true; return; }
   if (!rkey.value) { rmsg.textContent = "Введи секретне слово."; return; }
   rmsg.textContent = "Скидаю…";
   try {
     await fetch(COUNTER_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ reset: rkey.value }) });
     await new Promise(r => setTimeout(r, 2500));
     const j = await (await fetch(COUNTER_URL)).json();
-    if ((j.total || 0) === 0) { prev = {}; show({}, {}, 0); dlg.hidden = true; }
+    if ((j.total || 0) === 0) { dlg.hidden = true; toast.textContent = "Готово: таблицю очищено."; toast.hidden = false; setTimeout(() => toast.hidden = true, 4000); }
     else rmsg.textContent = "Не вийшло: перевір секретне слово.";
   } catch (x) { rmsg.textContent = "Немає зв'язку з таблицею. Спробуй ще раз."; }
   rkey.value = "";
 };
-async function load() {
-  if (!LIVE) return;
-  try { const r = await fetch(COUNTER_URL); const j = await r.json(); show(j.groups || {}, j.goats || {}, j.total || 0); } catch (e) {}
-}
-show({}, {}, 0);
-load(); if (LIVE) setInterval(load, 5000);
 
 const cv = document.getElementById("snow"), cx = cv.getContext("2d");
 let W, H; const fl = [];
@@ -151,6 +91,7 @@ for (let i = 0; i < 160; i++) fl.push({ x: Math.random() * W, y: Math.random() *
   for (const f of fl) { f.y += 0.5 + f.r * 0.25; f.w += 0.02; f.x += Math.sin(f.w) * 0.5; if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); }
   requestAnimationFrame(loop);
 })();
+
 }
 </script>
 </body>
