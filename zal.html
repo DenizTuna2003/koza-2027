@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Яка ти коза в 2027? Підсумок залу</title>
+<meta name="claude:search" content="A big-screen live tally for a New Year goat personality quiz: six groups of goat characters with a count and a bar each, the leading group glowing gold, on a deep red background with falling snow. Like a live poll results screen for a projector.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#b3122e;--gold:#ffd34d;--ink:#2a0e14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:18px/1.4 Manrope,system-ui,sans-serif;min-height:100vh;overflow:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:relative;z-index:1;max-width:1600px;margin:0 auto;padding:3vh 3vw;display:flex;flex-direction:column;gap:3vh;min-height:100vh}
+header{display:flex;align-items:center;gap:3vw}
+header img{width:min(18vh,160px);aspect-ratio:1;border-radius:24px;border:5px solid #fff;object-fit:cover}
+.hd{flex:1}
+.qr{text-align:center;width:min(26vh,240px);flex:none}
+.qrbox{background:#fff;border-radius:22px;padding:12px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 0 40px rgba(255,211,77,.6)}
+.qrbox img{width:100%;height:100%;border:0;border-radius:0;object-fit:contain}
+.qrbox span{color:#2a0e14;font-weight:700;font-size:16px;padding:8px}
+.qr p{margin:10px 0 0;font-weight:700;font-size:clamp(15px,1.4vw,22px);color:var(--gold)}
+h1{font:800 clamp(32px,5vw,72px)/1.05 Unbounded,sans-serif;margin:0}
+.total{font-size:clamp(18px,1.8vw,28px);opacity:.9;margin-top:8px}
+.total b{color:var(--gold);font-size:1.4em}
+.grid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2vw}
+.card{background:rgba(255,255,255,.12);border-radius:28px;padding:2vh 1.4vw;display:flex;flex-direction:column;gap:1.4vh;transition:transform .5s cubic-bezier(.2,1.4,.4,1),background .5s}
+.card.lead{background:var(--gold);color:var(--ink);transform:scale(1.04);box-shadow:0 0 50px rgba(255,211,77,.7)}
+.card h2{font:600 clamp(18px,1.7vw,28px)/1.1 Unbounded,sans-serif;margin:0}
+.minis{display:flex}
+.minis img{width:34%;aspect-ratio:1;border-radius:16px;border:3px solid #fff;object-fit:cover;margin-right:-6%}
+.num{font:800 clamp(40px,5vw,90px)/1 Unbounded,sans-serif}
+.bar{height:14px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.card.lead .bar{background:rgba(42,14,20,.15)}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.9,.3,1.1)}
+.card.lead .bar i{background:var(--ink)}
+.note{font-size:15px;opacity:.75;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <header><img src="kozy/tytul.jpg" alt=""><div class="hd"><h1>Яка ти коза в 2027?</h1><div class="total" id="total"></div></div>
+    <div class="qr"><div class="qrbox"><img id="qr" src="qr.png" alt="QR-код тесту" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>QR-код з'явиться тут</span></div><p>Скануй і дізнайся, яка ти коза</p></div></header>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="note"></p>
+</main>
+<script>
+{
+/* Адреса того самого веб-застосунку Google Apps Script, що й у тесті (counterUrl). */
+const COUNTER_URL = "";
+const GROUPS = {
+  A: { name: "Керівна", img: ["bos", "nahliadachka", "pedantka"] },
+  B: { name: "Енергійна", img: ["panikerka", "khaos", "kavomanka"] },
+  C: { name: "Спокійна", img: ["dzen", "antystres", "spliushka"] },
+  D: { name: "Ідейна", img: ["raketa", "heneratorka", "rezhyserka"] },
+  E: { name: "Імпровізаторка", img: ["avantiurystka", "nindzia", "zamina"] },
+  F: { name: "Яскрава", img: ["milionerka", "tusovshchytsia", "oskar"] }
+};
+const grid = document.getElementById("grid");
+grid.innerHTML = Object.entries(GROUPS).map(([g, G]) => `<div class="card" id="c${g}"><div class="minis">${G.img.map(i => `<img src="kozy/${i}_mini.jpg" alt="">`).join("")}</div><h2>${G.name}</h2><div class="num" id="n${g}">0</div><div class="bar"><i id="b${g}"></i></div></div>`).join("");
+function show(groups, total, demo) {
+  const max = Math.max(1, ...Object.values(groups));
+  Object.keys(GROUPS).forEach(g => {
+    const v = groups[g] || 0;
+    document.getElementById("n" + g).textContent = v;
+    document.getElementById("b" + g).style.width = (v / max) * 100 + "%";
+    document.getElementById("c" + g).classList.toggle("lead", v === max && v > 0);
+  });
+  document.getElementById("total").innerHTML = `Пройшли тест: <b>${total}</b>`;
+  document.getElementById("note").textContent = demo ? "Це демо-цифри: лічильник ще не підключено." : "Оновлюється саме. Імен і відповідей тут немає, лише кількість кіз.";
+}
+async function load() {
+  if (!COUNTER_URL) {   // демо, поки лічильник не підключено
+    const d = { A: 4, B: 9, C: 6, D: 7, E: 3, F: 8 }; show(d, 37, true); return;
+  }
+  try { const r = await fetch(COUNTER_URL); const j = await r.json(); show(j.groups || {}, j.total || 0, false); } catch (e) {}
+}
+load(); setInterval(load, 5000);
+
+const cv = document.getElementById("snow"), cx = cv.getContext("2d");
+let W, H; const fl = [];
+function size() { W = innerWidth; H = innerHeight; cv.width = W; cv.height = H; }
+addEventListener("resize", size); size();
+for (let i = 0; i < 160; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() ** 2 * 5, w: Math.random() * 6 });
+(function loop() {
+  cx.clearRect(0, 0, W, H); cx.fillStyle = "rgba(255,255,255,.8)";
+  for (const f of fl) { f.y += 0.5 + f.r * 0.25; f.w += 0.02; f.x += Math.sin(f.w) * 0.5; if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); }
+  requestAnimationFrame(loop);
+})();
+}
+</script>
+</body>
+</html>

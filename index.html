@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Яка ти коза в 2027?</title>
+<meta name="claude:search" content="A festive New Year 'which goat are you in 2027' personality quiz for a staff party: people answer one question per screen on their phone and get a picture of one of thirty funny goat characters after a spinning goat carousel. Minimal deep red and gold design with falling snow, tap animations and soft bell sounds with a mute button. Similar to a BuzzFeed-style 'which one are you' test.">
+<!-- Картка-прев'ю для Telegram/Viber. Після викладання заміни og:image на повну адресу, напр. https://ІМ'Я.github.io/koza-2027/kozy/tytul.jpg -->
+<meta property="og:title" content="Яка ти коза в 2027?">
+<meta property="og:description" content="Новорічний тест: 5 питань — і ти дізнаєшся, яка коза чекає на тебе в 2027 році.">
+<meta property="og:image" content="https://deniztuna2003.github.io/koza-2027/kozy/tytul.jpg">
+<meta property="og:url" content="https://deniztuna2003.github.io/koza-2027/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b3122e,#4a0b16);--card:light-dark(#ffffff,#2b0f15);--ink:light-dark(#2a0e14,#fff3f3);--muted:light-dark(#7a5a60,#d9b3b9);--line:light-dark(#f1e4e6,#4a2128);--gold:#ffd34d;--pine:#138a5c;--coral:#ff6b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.mute{position:fixed;top:12px;right:12px;z-index:4;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.mute svg{width:22px;height:22px}
+.mute.mus{right:64px}.mute.mus[aria-pressed=true]{background:var(--gold);color:#2a0e14}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:58px 18px 32px;min-height:100svh;display:flex;flex-direction:column}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,9vw,46px);font-weight:800}
+h2{font-size:clamp(22px,6vw,28px);font-weight:600}
+p{margin:0}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.big{display:block;width:100%;min-height:58px;border-radius:999px;background:var(--gold);color:#2a0e14;font-family:Unbounded,sans-serif;font-weight:600;font-size:18px;padding:14px 24px;box-shadow:0 6px 0 #c49a12;transition:transform .1s,box-shadow .1s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c49a12}
+.ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:none;margin-top:12px}
+.ghost:active{box-shadow:none}
+.link{background:none;color:#fff;text-decoration:underline;font-size:15px;padding:10px;min-height:44px}
+.note{font-size:13px;opacity:.8;text-align:center;margin-top:18px}
+.screen{animation:rise .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* старт */
+.hero{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px;padding:12px 0 18px;min-height:40svh}
+.hero img{width:30%;max-width:150px;aspect-ratio:1;border-radius:22px;border:4px solid #fff;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3));animation:bob 3s ease-in-out infinite}
+.hero img:nth-child(2){animation-delay:-.6s}.hero img:nth-child(3){animation-delay:-1.2s}.hero img:nth-child(4){animation-delay:-1.8s}.hero img:nth-child(5){animation-delay:-2.4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.lead{font-size:18px;margin:12px 0 22px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chips span{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+
+/* питання */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.top .link{padding:10px 4px;text-decoration:none;font-weight:600}
+.bar{flex:1;height:5px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s cubic-bezier(.2,.9,.3,1.2)}
+.back{font-size:22px;min-width:44px;padding:6px 0!important}
+.top{padding-right:52px}
+.cheer{min-height:24px;font-weight:700;color:var(--gold);margin-bottom:12px;animation:pop .5s both}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}}
+.qpic{display:flex;justify-content:center;margin:0 0 18px}
+.qpic svg,.qpic img{width:42%;max-width:180px;height:auto;border-radius:28px}
+.answers{display:grid;gap:12px;margin-top:22px}
+.ans{display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);border:3px solid transparent;border-radius:20px;padding:16px 18px;text-align:left;font-size:17px;font-weight:600;min-height:60px;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .12s,border-color .15s;animation:rise .4s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d)}
+.ans img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}
+.ans:active{transform:scale(.96)}
+.ans.on{border-color:var(--gold)}
+
+/* очікування результату */
+.reveal{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;cursor:pointer}
+.reveal img{width:58%;max-width:240px;aspect-ratio:1;border-radius:28px;border:5px solid #fff;animation:shake .25s ease-in-out infinite alternate;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+@keyframes shake{from{transform:rotate(-6deg) scale(.96)}to{transform:rotate(6deg) scale(1.04)}}
+
+/* результат */
+.res{background:var(--card);color:var(--ink);border-radius:28px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:card .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes card{from{opacity:0;transform:scale(.7) rotate(-4deg)}}
+.pic{border-radius:22px;overflow:hidden;aspect-ratio:1;background:var(--line)}
+.pic svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.res .kick{color:var(--bg);font-weight:800;font-size:15px;margin:18px 0 6px}
+:root[data-theme=dark] .res .kick{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .res .kick{color:var(--gold)}}
+.res p.txt{margin:12px 0 4px}
+.scales{display:grid;gap:14px;margin-top:20px;padding-top:18px;border-top:2px dashed var(--line)}
+.sc .lb{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin-bottom:6px}
+.sc .lb b{color:var(--ink)}
+.trk{position:relative;height:12px;background:var(--line);border-radius:99px}
+.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--pine),var(--gold));width:0;transition:width 1s cubic-bezier(.2,.9,.3,1.1)}
+.sub{font-size:14px;color:var(--muted);margin:0 0 -4px}
+.trk em{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--gold);border:3px solid #2a0e14;transition:left 1s cubic-bezier(.2,.9,.3,1.1)}
+.again{margin-top:22px}
+.again2{display:block;margin:0 auto}
+.msg{min-height:22px;text-align:center;font-size:14px;margin-top:8px}
+.ov{position:fixed;inset:0;z-index:10;background:rgba(20,4,8,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;animation:rise .3s both}
+.ov[hidden]{display:none}
+.ov img{max-width:100%;max-height:62svh;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5);-webkit-touch-callout:default}
+.ov p{text-align:center;font-size:15px;max-width:420px}
+.ov .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:420px}
+.ov .row>*{flex:1 1 150px;text-align:center;text-decoration:none;font-size:15px;min-height:50px;margin:0}
+
+/* переходи між питаннями */
+.in-r{animation:inR .45s cubic-bezier(.2,.9,.3,1.1) both}.in-l{animation:inL .45s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes inR{from{opacity:0;transform:translateX(70px) rotate(2deg)}}@keyframes inL{from{opacity:0;transform:translateX(-70px) rotate(-2deg)}}
+.leaving{pointer-events:none;z-index:1}.leaving.out-l{animation:outL .4s ease-in forwards}.leaving.out-r{animation:outR .4s ease-in forwards}
+@keyframes outL{to{opacity:0;transform:translateX(-90px) rotate(-3deg) scale(.95)}}@keyframes outR{to{opacity:0;transform:translateX(90px) rotate(3deg) scale(.95)}}
+.leaving .ans{animation:none}
+
+/* карусель перед результатом */
+.reel{position:relative;width:100%;overflow:hidden;padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.strip{display:flex;gap:14px;will-change:transform}
+.strip img{flex:none;width:min(42vw,190px);aspect-ratio:1;border-radius:22px;border:4px solid #fff;object-fit:cover;box-shadow:0 8px 18px rgba(0,0,0,.3);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+.strip img.hit{transform:scale(1.12);border-color:var(--gold)}
+.reel .frame{position:absolute;top:6px;bottom:6px;left:50%;width:calc(min(42vw,190px) + 16px);transform:translateX(-50%);border:4px solid var(--gold);border-radius:28px;box-shadow:0 0 24px rgba(255,211,77,.8);pointer-events:none}
+
+/* титульна картинка */
+.cover{position:relative;width:100%;max-width:460px;margin:4px auto 20px;aspect-ratio:1}
+.cover img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.4);animation:rise .8s cubic-bezier(.2,1.3,.4,1) both,float 4s ease-in-out .9s infinite}
+.cover .glow{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,211,77,.7),rgba(255,211,77,0));animation:glow 2.4s ease-in-out infinite}
+
+/* картинка кози на результаті */
+.goat{position:relative;margin:6px auto 0;width:100%;max-width:520px;aspect-ratio:1;perspective:900px}
+.goat img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.4);animation:reveal 1.1s cubic-bezier(.2,1.3,.4,1) both,float 4s ease-in-out 1.2s infinite}
+.goat .glow{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,211,77,.75),rgba(255,211,77,0));animation:glow 2.4s ease-in-out infinite}
+.goat .shine{position:absolute;z-index:2;inset:6px;border-radius:22px;overflow:hidden;pointer-events:none}
+.goat .shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-15deg);animation:sweep 1.2s ease-out 1s both}
+@keyframes reveal{0%{opacity:0;transform:rotateY(90deg) scale(.4)}60%{opacity:1}100%{transform:none}}
+@keyframes float{50%{transform:translateY(-8px) rotate(.8deg)}}
+@keyframes glow{50%{transform:scale(1.08);opacity:.6}}
+@keyframes sweep{to{left:130%}}
+
+/* галерея */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:18px}
+.gal div{background:var(--card);color:var(--ink);border-radius:18px;padding:10px;font-size:14px;font-weight:700}
+.gal svg,.gal img{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:6px;aspect-ratio:1;object-fit:cover}
+.gal small{display:block;color:var(--muted);font-weight:600}
+
+/* іскри від дотику */
+.spark{position:absolute;width:9px;height:9px;border-radius:50%;animation:fly .65s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button class="mute mus" id="mus" aria-pressed="false" aria-label="Увімкнути музику"></button>
+<button class="mute" id="mute" aria-label="Вимкнути звук"></button>
+<main id="app"><h1>Яка ти коза в 2027?</h1></main>
+<div id="fx" aria-hidden="true"></div>
+
+<script>
+/* =====================================================================
+   ДАНІ ТЕСТУ — ВСЕ, ЩО ТРЕБА МІНЯТИ, ТУТ.
+   Питання, відповіді й групи — від психологині (21.12.2026).
+   Кожна відповідь належить до однієї групи (A–F). Наприкінці
+   рахуємо, якої літери найбільше, і випадково показуємо одну козу з групи.
+   Нічия: якщо серед лідерів є літера з першого питання (стихія) — беремо її,
+   інакше випадкова з лідерів.
+   Кількість питань і груп може бути будь-якою.
+   ===================================================================== */
+
+const SETTINGS = {
+  title: "Яка ти коза в 2027?",
+  subtitle: "Новорічний тест: 5 питань — і ти дізнаєшся, яка коза чекає на тебе в 2027 році. Результат бачиш тільки ти, на своєму телефоні.",
+  shuffleAnswers: true,   // перемішувати порядок відповідей у кожному питанні
+  tieQuestion: 0,         // номер питання для нічиєї (0 — перше, про стихію)
+  showGallery: false,     // посилання «Усі кози» на старті (true — показати)      // посилання «Усі кози» на старті (перед корпоративом можна поставити false)
+  sound: true,            // дзвіночки на кнопках
+  snow: true,
+  revealMs: 3200,         // скільки крутиться карусель кіз перед результатом (мс)
+  cheers: { half: "", last: "Останнє питання!" },
+  share: "Моя коза в 2027 році:",
+  /* ФОНОВА МУЗИКА: вимкнена на старті, кожен вмикає собі кнопкою.
+     musicUrl: "" — грає вбудований «Щедрик» (М. Леонтович, 1916, суспільне надбання).
+     Щоб поставити запис: поклади mp3 (Public Domain або CC0) поруч і впиши назву. */
+  music: false,
+  musicUrl: "",
+  musicVolume: 0.25,
+  /* ЛІЧИЛЬНИК ДЛЯ ЗАЛУ: адреса веб-застосунку Google Apps Script (див. lichylnyk.gs).
+     "" — нічого нікуди не надсилається. Коли вписати адресу, тест надсилає лише
+     групу й назву кози (без імен і відповідей), а сторінка zal.html показує підсумок. */
+  counterUrl: ""
+};
+
+/* ГРУПИ. img — картинки в папці kozy/ (повна і маленька _mini). */
+const GROUPS = {
+  A: { name: "Керівна", goats: [
+    { name: "Коза-Бос", img: "bos" },
+    { name: "Коза-Наглядачка", img: "nahliadachka" },
+    { name: "Коза-Педантка", img: "pedantka" },
+    { name: "Коза-Останнє Слово", img: "ostannie-slovo" } ] },   // «Шефиня» — картинки поки немає
+  B: { name: "Енергійна", goats: [
+    { name: "Коза-Панікерка", img: "panikerka" },
+    { name: "Коза-Хаос", img: "khaos" },
+    { name: "Коза-Дедлайн", img: "dedlain" },
+    { name: "Коза-Я-Все-Встигну", img: "ya-vse-vstyhnu" },
+    { name: "Коза-Непосидюча", img: "neposydiucha" },
+    { name: "Коза-Кавоманка", img: "kavomanka" } ] },             // кавоманки немає в таблиці, додав сюди умовно
+  C: { name: "Спокійна", goats: [
+    { name: "Коза-Дзен", img: "dzen" },
+    { name: "Коза-Антистрес", img: "antystres" },
+    { name: "Коза-Сплюшка", img: "spliushka" },
+    { name: "Коза-Відпустка", img: "vidpustka" },
+    { name: "Коза-Оптимістка", img: "optymistka" } ] },
+  D: { name: "Ідейна", goats: [
+    { name: "Коза-Ракета", img: "raketa" },
+    { name: "Коза-Генераторка", img: "heneratorka" },
+    { name: "Коза-Винахідниця", img: "vynakhidnytsia" },
+    { name: "Коза-Режисерка", img: "rezhyserka" },
+    { name: "Коза «А давайте конкурс»", img: "davaite-konkurs" } ] },
+  E: { name: "Імпровізаторка", goats: [
+    { name: "Коза-Авантюристка", img: "avantiurystka" },
+    { name: "Коза-Імпровізаторка", img: "improvizatorka" },
+    { name: "Коза-Ніндзя", img: "nindzia" },
+    { name: "Коза-Заміна", img: "zamina" },
+    { name: "Коза «Я так і знала»", img: "ya-tak-i-znala" } ] },
+  F: { name: "Яскрава", goats: [
+    { name: "Коза-Мільйонерка", img: "milionerka" },
+    { name: "Коза-Тусовщиця", img: "tusovshchytsia" },
+    { name: "Коза-Оскар", img: "oskar" },
+    { name: "Коза-Телефоністка", img: "telefonistka" },
+    { name: "Коза без фільтрів", img: "bez-filtriv" },
+    { name: "Коза-Драма", img: "drama" } ] }                       // драми немає в таблиці, додав сюди умовно
+};
+const IMG_DIR = "kozy/";
+const COVER = "tytul.jpg";   // титульна картинка на старті
+
+/* ПИТАННЯ. g — група відповіді. */
+const QUESTIONS = [
+  { text: "Яка твоя стихія за знаком зодіаку?", answers: [
+    { text: "Вогонь — Овен, Лев, Стрілець", g: "F" },
+    { text: "Земля — Телець, Діва, Козеріг", g: "A" },
+    { text: "Повітря — Близнюки, Терези, Водолій", g: "D" },
+    { text: "Вода — Рак, Скорпіон, Риби", g: "C" },
+    { text: "Не пам’ятаю свій знак", g: "E" },
+    { text: "Не вірю в гороскопи, але цікаво", g: "B" } ] },
+  { text: "Твій типовий ранок у школі — це…", answers: [
+    { text: "Усі мають знати, що робити. Я вже все організувала.", g: "A" },
+    { text: "Кава, 15 справ і спроба не втратити свідомість.", g: "B" },
+    { text: "Спокійно. Усе якось вирішиться.", g: "C" },
+    { text: "У мене вже є три нові ідеї для заходу!", g: "D" },
+    { text: "Побачимо, що сьогодні підкине доля.", g: "E" },
+    { text: "Головне — щоб було весело й не нудно!", g: "F" } ] },
+  { text: "Якщо раптом усе пішло не за планом, ти…", answers: [
+    { text: "Швидко встановлюю порядок.", g: "A" },
+    { text: "Паніка? Ні, просто внутрішній корпоративний вибух.", g: "B" },
+    { text: "Глибоко вдихаю. Не вперше.", g: "C" },
+    { text: "Придумую новий сценарій і роблю ще краще.", g: "D" },
+    { text: "Імпровізую. План Б? Я і є план Б.", g: "E" },
+    { text: "Перетворюю проблему на пригоду.", g: "F" } ] },
+  { text: "Яку фразу колеги найчастіше можуть почути від тебе?", answers: [
+    { text: "«Давайте все зробимо правильно».", g: "A" },
+    { text: "«Я зараз усе встигну! Напевно…»", g: "B" },
+    { text: "«Спокійно, не створюйте собі проблем».", g: "C" },
+    { text: "«А давайте ще щось цікаве придумаємо!»", g: "D" },
+    { text: "«Зараз щось придумаємо, не хвилюйтеся».", g: "E" },
+    { text: "«Дівчата, ви тільки послухайте!»", g: "F" } ] },
+  { text: "Яка роль тобі найбільше пасує на корпоративі?", answers: [
+    { text: "Та, яка всіх організує і проконтролює.", g: "A" },
+    { text: "Та, яка всюди встигає й ніде не сидить.", g: "B" },
+    { text: "Та, яка відпочиває і насолоджується моментом.", g: "C" },
+    { text: "Та, яка вигадує конкурси й розважає всіх.", g: "D" },
+    { text: "Та, яка рятує ситуацію, коли все пішло не так.", g: "E" },
+    { text: "Та, без якої не буде ні танців, ні історій на ранок.", g: "F" } ] }
+];
+/* ===================== КІНЕЦЬ ДАНИХ. Нижче — програма. ===================== */
+</script>
+
+<script>
+{
+const app = document.getElementById("app");
+const fx = document.getElementById("fx");
+const muteBtn = document.getElementById("mute");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const N = QUESTIONS.length;
+const calm = false;   // анімації завжди ввімкнені (у Windows «ефекти анімації» часто вимкнені, і тест виглядав нерухомим)
+let st = null, revealTimer = 0, flipTimer = 0;
+
+/* ---------- звук (Web Audio, без файлів; вмикається лише після дотику) ---------- */
+const S = { ctx: null, on: SETTINGS.sound };
+try { const v = localStorage.getItem("quizSound"); if (v) S.on = v === "1"; } catch (e) {}
+function ac() {
+  if (!S.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { S.ctx = new C(); } catch (e) { return null; } }
+  if (S.ctx.state === "suspended") S.ctx.resume().catch(() => {});
+  return S.ctx;
+}
+function tone(f, t0, dur, type, vol, dest, at) {
+  if (!S.on) return; const c = ac(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = (at ?? c.currentTime) + t0;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(dest || c.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+
+/* ---------- фонова музика ---------- */
+const M = { on: SETTINGS.music, started: false, gain: null, timer: 0, next: 0, audio: null, synth: false };
+// «Щедрик» М. Леонтовича (1916), суспільне надбання. [нота, доля, тривалість у долях]; такт = 3 долі.
+const G4 = 392, A4 = 440, Bb4 = 466.16, C5 = 523.25, D5 = 587.33, Eb5 = 622.25, F5 = 698.46, G5 = 783.99, G3 = 196, D3 = 146.83, Eb3 = 155.56;
+function musicBar(bar) {
+  const n = [[Bb4, 0, 1], [A4, 1, .5], [Bb4, 1.5, .5], [G4, 2, 1]];           // знаменитий мотив
+  if (bar >= 4 && bar < 8) n.push([D5, 0, 1], [C5, 1, .5], [D5, 1.5, .5], [Bb4, 2, 1]);
+  const mel = [[G5, F5, Eb5], [D5, C5, Bb4], [C5, Bb4, A4], [G4]];
+  if (bar >= 8 && bar < 12) mel[bar - 8].forEach((f, i) => n.push([f, i, 1]));
+  n.push([bar % 4 === 2 ? Eb3 : bar % 4 === 3 ? D3 : G3, 0, 3]);
+  return n;
+}
+const BEAT = 0.3, LOOP = 16;
+function scheduleMusic() {
+  const c = S.ctx; if (!c || !M.gain) return;
+  while (M.next < c.currentTime + 2) {
+    const start = M.next, bar = Math.round(start / (BEAT * 3)) % LOOP;
+    musicBar(bar).forEach(([f, b, d]) => { tone(f, b * BEAT, d * BEAT * 2.2, "sine", f < 300 ? 0.09 : 0.06, M.gain, start); tone(f * 2.76, b * BEAT, d * BEAT, "sine", 0.012, M.gain, start); });
+    M.next += BEAT * 3;
+  }
+  M.timer = setTimeout(scheduleMusic, 500);
+}
+function synthMusic() {
+  const c = ac(); if (!c || M.synth) return; M.synth = true;
+  M.gain = c.createGain(); M.gain.gain.value = SETTINGS.musicVolume; M.gain.connect(c.destination);
+  M.next = Math.ceil(c.currentTime / (BEAT * 3) + 1) * BEAT * 3; scheduleMusic();
+}
+function startMusic() {  // викликається лише з дотику
+  if (!M.on || !S.on) return;
+  if (M.audio) { M.audio.play().catch(() => {}); return; }
+  if (M.synth) { if (M.gain) M.gain.gain.value = SETTINGS.musicVolume; return; }
+  if (SETTINGS.musicUrl) {
+    const a = new Audio(SETTINGS.musicUrl); a.loop = true; a.volume = SETTINGS.musicVolume; M.audio = a;
+    a.addEventListener("error", () => { M.audio = null; synthMusic(); });
+    a.play().catch(() => { M.audio = null; synthMusic(); });
+  } else synthMusic();
+}
+function stopMusic() { if (M.audio) M.audio.pause(); if (M.gain) M.gain.gain.value = 0; }
+const musBtn = document.getElementById("mus");
+const NOTE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a3 3 0 1 1-2-2.83V5l12-2v11.5a3 3 0 1 1-2-2.83V6.3L9 7.7z"/></svg>';
+const musLabel = () => M.on ? "Вимкнути музику" : "Увімкнути музику";
+function drawMus() {
+  musBtn.innerHTML = NOTE_ICON; musBtn.setAttribute("aria-pressed", M.on); musBtn.setAttribute("aria-label", musLabel());
+  const b = document.querySelector('[data-act="music"]'); if (b) b.textContent = musLabel();
+}
+function toggleMusic() {
+  M.on = !M.on;
+  if (M.on) { if (!S.on) { S.on = true; try { localStorage.setItem("quizSound", "1"); } catch (x) {} drawMute(); } startMusic(); }
+  else stopMusic();
+  drawMus();
+}
+musBtn.addEventListener("click", e => { toggleMusic(); burst(e.clientX, e.clientY); });
+document.addEventListener("click", e => { if (e.target.closest && !e.target.closest("#mute, #mus, [data-act=music]")) startMusic(); }, true);
+function bell(f, t0 = 0, dur = 0.8, vol = 0.12) { tone(f, t0, dur, "sine", vol); tone(f * 2.76, t0, dur * 0.5, "sine", vol * 0.22); tone(f * 5.4, t0, dur * 0.25, "sine", vol * 0.08); }
+const NOTE = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5];
+const sfx = {
+  tap: i => bell(NOTE[i % 8], 0, 0.45, 0.12),
+  back: () => { tone(392, 0, 0.14, "triangle", 0.08); tone(311, 0.08, 0.2, "triangle", 0.08); },
+  start: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => bell(f, i * 0.09, 0.7, 0.11)),
+  tick: () => tone(1500 + Math.random() * 400, 0, 0.05, "triangle", 0.035),
+  win: () => { // «Jingle Bells» (народна, 1857), перша фраза
+    const E = 659.25, G = 783.99, C = 523.25, D = 587.33;
+    [[E,0],[E,.15],[E,.3],[E,.6],[E,.75],[E,.9],[E,1.2],[G,1.35],[C,1.5],[D,1.65],[E,1.8]].forEach(([f, t]) => bell(f, t, 0.5, 0.11));
+    [1046.5, 1318.5, 1568].forEach((f, i) => bell(f, 2.05 + i * 0.07, 1.2, 0.06));
+  }
+};
+const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function drawMute() { muteBtn.innerHTML = S.on ? ICON_ON : ICON_OFF; muteBtn.setAttribute("aria-label", S.on ? "Вимкнути звук" : "Увімкнути звук"); }
+muteBtn.addEventListener("click", e => {
+  S.on = !S.on; try { localStorage.setItem("quizSound", S.on ? "1" : "0"); } catch (x) {}
+  drawMute(); if (S.on) { sfx.tap(4); startMusic(); } else stopMusic(); burst(e.clientX, e.clientY);
+});
+drawMute(); drawMus();
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} };
+
+/* ---------- сніг і конфеті ---------- */
+const cv = document.getElementById("snow"), cx = cv.getContext("2d");
+let W = 0, H = 0, flakes = [], bits = [];
+function size() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener("resize", size); size();
+if (SETTINGS.snow && !calm) for (let i = 0; i < 130; i++) { const r = 1.2 + Math.random() ** 2 * 5; flakes.push({ x: Math.random() * W, y: Math.random() * H, r, s: 0.4 + r * 0.28, w: Math.random() * 6, a: Math.random() * 6, o: 0.55 + Math.random() * 0.4 }); }
+function confetti() {
+  if (calm) return;
+  const cols = ["#ffd34d", "#ffffff", "#ffe89a", "#f5c518", "#ffffff", "#ffd34d"];
+  for (let i = 0; i < 140; i++) bits.push({ x: W / 2, y: H * 0.35, vx: (Math.random() - 0.5) * 14, vy: -6 - Math.random() * 9, r: 3 + Math.random() * 4, a: Math.random() * 6, c: cols[i % 6], life: 160 + Math.random() * 60 });
+}
+function loop() {
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = "#fff"; cx.strokeStyle = "#fff"; cx.lineCap = "round";
+  for (const f of flakes) {
+    f.y += f.s; f.w += 0.02; f.a += 0.01; f.x += Math.sin(f.w) * 0.6;
+    if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+    cx.globalAlpha = f.o;
+    if (f.r > 3.6) {   // великі сніжинки — зірочки
+      cx.lineWidth = 1.6; cx.beginPath();
+      for (let k = 0; k < 6; k++) { const t = f.a + k * Math.PI / 3; cx.moveTo(f.x, f.y); cx.lineTo(f.x + Math.cos(t) * f.r * 1.6, f.y + Math.sin(t) * f.r * 1.6); }
+      cx.stroke();
+    } else { cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); }
+  }
+  cx.globalAlpha = 1;
+  bits = bits.filter(b => b.life-- > 0 && b.y < H + 20);
+  for (const b of bits) {
+    b.vy += 0.25; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.a += 0.2;
+    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.fillRect(-b.r, -b.r / 2, b.r * 2, b.r); cx.restore();
+  }
+  requestAnimationFrame(loop);
+}
+if (!calm) requestAnimationFrame(loop);
+
+/* іскри в місці дотику */
+function burst(x, y) {
+  if (calm || !x) return;
+  const cols = ["#ffd34d", "#fff", "#ffe89a", "#fff"];
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement("i"), a = (i / 10) * 6.28, d = 30 + Math.random() * 30;
+    s.className = "spark"; s.style.left = x - 4 + "px"; s.style.top = y - 4 + "px"; s.style.background = cols[i % 4];
+    s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+    fx.appendChild(s); setTimeout(() => s.remove(), 700);
+  }
+}
+/* ---------- кози ---------- */
+const ALL = Object.entries(GROUPS).flatMap(([g, G]) => G.goats.map(k => ({ ...k, g })));
+const full = k => IMG_DIR + k.img + ".jpg", mini = k => IMG_DIR + k.img + "_mini.jpg";
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- підрахунок ---------- */
+function calc() {
+  const cnt = {}; Object.keys(GROUPS).forEach(g => cnt[g] = 0);
+  QUESTIONS.forEach((q, qi) => { const a = q.answers[st.ans[qi]]; if (a && a.g in cnt) cnt[a.g]++; });
+  const max = Math.max(...Object.values(cnt));
+  const lead = Object.keys(cnt).filter(g => cnt[g] === max);
+  let g = lead[0];
+  if (lead.length > 1) {
+    const tq = QUESTIONS[SETTINGS.tieQuestion], ta = tq && tq.answers[st.ans[SETTINGS.tieQuestion]];
+    g = ta && lead.includes(ta.g) ? ta.g : pick(lead);
+  }
+  return { g, cnt };
+}
+
+/* ---------- екрани ---------- */
+function render() {
+  clearTimeout(revealTimer); cancelAnimationFrame(flipTimer);
+  window.scrollTo(0, 0);
+  if (st.screen === "q") return renderQ();
+  if (st.screen === "reveal") return renderReveal();
+  if (st.screen === "res") return renderRes();
+  if (st.screen === "gal") return renderGal();
+  app.innerHTML = `<div class="cover"><div class="glow"></div><img src="${esc(IMG_DIR + COVER)}" alt="${esc(SETTINGS.title)}"></div>
+    <h1 class="screen">${esc(SETTINGS.title)}</h1>
+    <div style="height:20px"></div>
+    <button class="big" data-act="go">Почати</button>
+    ${SETTINGS.showGallery ? `<button class="link" data-act="gal">Усі кози (${ALL.length})</button>` : ""}`;
+}
+let dir = 1;
+function ghost() {   // знімок старого екрана, що відлітає вбік, поки новий заїжджає
+  if (calm) return;
+  const old = app.querySelector(".qwrap, .cover, .hero"); if (!old) return;
+  const r = old.getBoundingClientRect(), g = old.cloneNode(true);
+  g.className = (old.className || "") + " leaving " + (dir < 0 ? "out-r" : "out-l");
+  Object.assign(g.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", margin: 0 });
+  fx.appendChild(g); setTimeout(() => g.remove(), 450);
+}
+function renderQ() {
+  const i = st.i, q = QUESTIONS[i], ord = st.order[i];
+  const cheer = i === N - 1 && N > 2 ? SETTINGS.cheers.last : (N >= 6 && i === Math.floor(N / 2) ? SETTINGS.cheers.half : "");
+  app.innerHTML = `<div class="top">
+      <button class="link back" data-act="back" aria-label="Назад">←</button>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${i}"><i style="width:${(i / N) * 100}%"></i></div>
+      </div>
+    <div class="cheer">${esc(cheer)}</div>
+    <div class="qwrap ${dir < 0 ? "in-l" : "in-r"}">
+      <h2>${esc(q.text)}</h2>
+      <div class="answers">${ord.map((a, k) => `<button class="ans${st.ans[i] === a ? " on" : ""}" style="--d:${0.06 + k * 0.06}s" data-act="ans" data-a="${a}"><span>${esc(q.answers[a].text)}</span></button>`).join("")}</div>
+    </div>`;
+  requestAnimationFrame(() => { const bar = app.querySelector(".bar i"); if (bar) bar.style.width = ((i + 1) / N) * 100 + "%"; });
+}
+function renderReveal() {   // карусель кіз, що зупиняється на твоїй
+  if (!st.goat) { const { g } = calc(); st.goat = pick(GROUPS[g].goats).img; }
+  const win = ALL.find(x => x.img === st.goat) || ALL[0], K = 34;
+  const items = Array.from({ length: K + 3 }, (_, n) => n === K ? win : pick(ALL));
+  app.innerHTML = `<div class="reveal screen" data-act="skip"><h2>Шукаємо твою козу…</h2>
+    <div class="reel"><div class="strip">${items.map(k => `<img src="${esc(mini(k))}" alt="">`).join("")}</div><i class="frame"></i></div>
+    <p>Секунду, ялинка вже підморгує</p></div>`;
+  const reel = app.querySelector(".reel"), strip = app.querySelector(".strip"), first = strip.children[0];
+  const step = first.offsetWidth + 14, target = K * step - (reel.clientWidth - first.offsetWidth) / 2;
+  const T = calm ? 0 : SETTINGS.revealMs;
+  let last = -1, t0 = 0;
+  const ease = x => 1 - Math.pow(1 - x, 4);
+  const frame = now => {
+    if (!t0) t0 = now;
+    const x = T ? Math.min(1, (now - t0) / T) : 1, pos = ease(x) * target;
+    strip.style.transform = `translateX(${-pos}px)`;
+    const idx = Math.round(pos / step); if (idx !== last) { last = idx; sfx.tick(); }
+    if (x < 1 && st.screen === "reveal") flipTimer = requestAnimationFrame(frame);
+    else { strip.children[K].classList.add("hit"); try { navigator.vibrate && navigator.vibrate([40, 60, 120]); } catch (e) {} revealTimer = setTimeout(() => { if (st.screen === "reveal") { st.screen = "res"; render(); } }, 700); }
+  };
+  flipTimer = requestAnimationFrame(frame);
+}
+function renderRes() {
+  if (!st.goat) { const { g } = calc(); st.goat = pick(GROUPS[g].goats).img; }
+  const k = ALL.find(x => x.img === st.goat) || ALL[0];
+  st.last = k.name;
+  if (SETTINGS.counterUrl && st.sent !== st.goat) {   // анонімно: лише група й коза
+    st.sent = st.goat;
+    try { fetch(SETTINGS.counterUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ g: k.g, k: k.name }) }).catch(() => {}); } catch (e) {}
+  }
+  app.innerHTML = `<div class="goat"><div class="glow"></div><img src="${esc(full(k))}" alt="${esc(k.name)}"><i class="shine"></i></div>
+    <button class="big again" data-act="share">Поділитися картинкою</button>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <button class="link again2" data-act="again">Пройти ще раз</button>`;
+  confetti(); sfx.win(); buzz();
+  card = null; cardP = fetch(full(k)).then(r => r.ok ? r.blob() : null).then(b => (card = b)).catch(() => null);
+}
+function renderGal() {
+  app.innerHTML = `<div class="top"><button class="link" data-act="home">← На старт</button></div>
+    <div class="screen"><h2>Усі кози</h2>
+    ${Object.entries(GROUPS).map(([g, G]) => `<p class="lead" style="margin:22px 0 0"><b>${esc(g)} — ${esc(G.name)}</b></p>
+      <div class="gal">${G.goats.map(k => `<div><img src="${esc(mini(k))}" alt="" loading="lazy">${esc(k.name)}</div>`).join("")}</div>`).join("")}</div>`;
+}
+
+/* ---------- поділитися картинкою ---------- */
+let card = null, cardP = null, cardURL = "";
+const ov = document.createElement("div"); ov.className = "ov"; ov.hidden = true; document.body.appendChild(ov);
+function showCard(note) {
+  const go = b => {
+    if (!b) { document.getElementById("msg").textContent = "Зроби скриншот і покажи колегам!"; return; }
+    if (cardURL) URL.revokeObjectURL(cardURL); cardURL = URL.createObjectURL(b);
+    ov.innerHTML = `<img src="${cardURL}" alt="Мій результат: ${esc(st.last)}">
+      <p>${esc(note || "Натисни на картинку й утримуй, щоб зберегти її або надіслати.")}</p>
+      <div class="row"><button class="big" data-ov="copy">Копіювати</button>${window.claude ? "" : `<a class="big" href="${cardURL}" download="koza.jpg">Зберегти</a>`}</div>
+      <button class="big ghost" data-ov="close">Закрити</button>`;
+    ov.hidden = false;
+  };
+  card ? go(card) : (cardP || Promise.resolve(null)).then(go);
+}
+ov.addEventListener("click", e => {
+  const b = e.target.closest("[data-ov]"); if (!b) { if (e.target === ov) ov.hidden = true; return; }
+  if (b.dataset.ov === "close") { ov.hidden = true; sfx.back(); return; }
+  sfx.tap(5);
+  const p = ov.querySelector("p"), no = () => { p.textContent = "Копіювання тут не спрацювало. Натисни на картинку й утримуй, щоб зберегти."; };
+  try {
+    const png = (card ? Promise.resolve(card) : cardP).then(b => new Promise((ok, bad) => {   // буфер обміну приймає лише PNG
+      const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext("2d").drawImage(im, 0, 0); c.toBlob(x => x ? ok(x) : bad(), "image/png"); }; im.onerror = bad; im.src = cardURL;
+    }));
+    navigator.clipboard.write([new ClipboardItem({ "image/png": png })]).then(() => { p.textContent = "Картинку скопійовано. Встав її в чат колегам!"; }).catch(no);
+  } catch (x) { no(); }
+});
+function share() {
+  const text = `${SETTINGS.share} ${st.last}`;
+  if (card && navigator.canShare) {
+    const file = new File([card], "koza.jpg", { type: card.type || "image/jpeg" });
+    if (navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: SETTINGS.title, text }).catch(e => { if (!e || e.name !== "AbortError") showCard(); });
+      return;
+    }
+  }
+  showCard();
+}
+
+/* ---------- дії ---------- */
+const shuffled = n => { const a = [...Array(n).keys()]; if (SETTINGS.shuffleAnswers) for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function fresh() { return { screen: "start", i: 0, ans: [], goat: "", order: QUESTIONS.map(q => shuffled(q.answers.length)) }; }
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (act !== "skip") burst(e.clientX, e.clientY);
+  if (act === "go") { dir = 1; ghost(); st = fresh(); st.screen = "q"; sfx.start(); buzz(); }
+  else if (act === "ans") { dir = 1; ghost(); st.ans[st.i] = +b.dataset.a; st.goat = ""; sfx.tap(st.i); buzz(); if (st.i < N - 1) st.i++; else st.screen = "reveal"; }
+  else if (act === "back") { dir = -1; ghost(); sfx.back(); if (st.i > 0) st.i--; else st.screen = "start"; }
+  else if (act === "again" || act === "home") { sfx.back(); ov.hidden = true; bits = []; card = null; cardP = null; st = fresh(); }
+  else if (act === "gal") { sfx.tap(2); st.screen = "gal"; }
+  else if (act === "skip") { st.screen = "res"; }
+  else if (act === "share") { sfx.tap(5); share(); return; }
+  else if (act === "music") { toggleMusic(); return; }
+  render();
+});
+document.addEventListener("keydown", e => {
+  if (!st || st.screen !== "q") return;
+  const n = parseInt(e.key, 10), btns = app.querySelectorAll(".ans");
+  if (n >= 1 && n <= btns.length) btns[n - 1].click();
+});
+
+function start(d) {
+  st = fresh();
+  if (d && d.screen && Array.isArray(d.ans) && Array.isArray(d.order) && d.order.length === N) Object.assign(st, d);
+  if (st.screen === "reveal") st.screen = "res";
+  render();
+}
+window.claude?.hot?.snapshot?.(() => st);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
