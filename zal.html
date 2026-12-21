@@ -46,10 +46,28 @@ h1{font:800 clamp(26px,min(4.5vw,7vh),68px)/1.05 Unbounded,sans-serif;margin:0}
 .list li span{overflow:hidden;text-overflow:ellipsis}
 .list li b{min-width:2ch;text-align:right}
 .note{margin:0;font-size:1.5vh;opacity:.75;text-align:center}
+.rst{position:fixed;right:1.5vw;bottom:1.5vh;z-index:5;background:rgba(0,0,0,.35);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font:700 15px Manrope,sans-serif;cursor:pointer}
+.dlg{position:fixed;inset:0;z-index:6;background:rgba(20,4,8,.8);display:grid;place-items:center}
+.dlg[hidden]{display:none}
+.dlg form{background:#fff;color:var(--ink);border-radius:24px;padding:28px;width:min(92vw,440px);display:grid;gap:14px;font-size:18px}
+.dlg b{font:800 24px Unbounded,sans-serif}
+.dlg input{font:inherit;font-size:18px;padding:12px 14px;border:2px solid #d9c3c7;border-radius:12px}
+.dlg .row{display:flex;gap:10px}
+.dlg button{flex:1;font:700 17px Manrope,sans-serif;padding:12px;border-radius:999px;border:0;cursor:pointer;min-height:48px}
+.dlg .go{background:var(--bg);color:#fff}.dlg .no{background:#eee;color:var(--ink)}
+.dlg p{margin:0;font-size:15px;color:#7a5a60;min-height:20px}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<button class="rst" id="rst" hidden>Скинути результати</button>
+<div class="dlg" id="dlg" hidden><form id="rform">
+  <b>Точно скинути?</b>
+  <span>Усі результати на цьому екрані й у таблиці зникнуть. Повернути їх не можна.</span>
+  <input type="password" id="rkey" placeholder="Секретне слово" autocomplete="off">
+  <p id="rmsg"></p>
+  <div class="row"><button type="button" class="no" id="rno">Скасувати</button><button type="submit" class="go">Скинути</button></div>
+</form></div>
 <main>
   <header><img src="kozy/tytul.jpg" alt=""><div class="hd"><h1>Яка ти коза в 2027?</h1><div class="total" id="total"></div></div>
     <div class="qr"><div class="qrbox"><img id="qr" src="qr.png" alt="QR-код тесту" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>QR-код з'явиться тут</span></div><p>Скануй і дізнайся, яка ти коза</p></div></header>
@@ -107,6 +125,27 @@ function simStep() {
   if (sim.total < 60) setTimeout(simStep, 900 + Math.random() * 900);
   else setTimeout(() => { sim.groups = {}; sim.goats = {}; sim.total = 0; prev = {}; show({}, {}, 0, true); setTimeout(simStep, 2000); }, 6000);
 }
+/* Кнопка скидання: видно лише за адресою з ?admin (напр. zal.html?admin).
+   Секретне слово не зберігається тут: його перевіряє Google Таблиця (див. lichylnyk.gs). */
+const ADMIN = /[?&]admin/.test(location.search);
+const rst = document.getElementById("rst"), dlg = document.getElementById("dlg"), rmsg = document.getElementById("rmsg"), rkey = document.getElementById("rkey");
+if (ADMIN) rst.hidden = false;
+rst.onclick = () => { rmsg.textContent = ""; rkey.value = ""; rkey.hidden = DEMO; dlg.hidden = false; if (!DEMO) rkey.focus(); };
+document.getElementById("rno").onclick = () => { dlg.hidden = true; };
+document.getElementById("rform").onsubmit = async e => {
+  e.preventDefault();
+  if (DEMO) { sim.groups = {}; sim.goats = {}; sim.total = 0; prev = {}; show({}, {}, 0, true); dlg.hidden = true; return; }
+  if (!rkey.value) { rmsg.textContent = "Введи секретне слово."; return; }
+  rmsg.textContent = "Скидаю…";
+  try {
+    await fetch(COUNTER_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ reset: rkey.value }) });
+    await new Promise(r => setTimeout(r, 2500));
+    const j = await (await fetch(COUNTER_URL)).json();
+    if ((j.total || 0) === 0) { prev = {}; show({}, {}, 0, false); dlg.hidden = true; }
+    else rmsg.textContent = "Не вийшло: перевір секретне слово.";
+  } catch (x) { rmsg.textContent = "Немає зв'язку з таблицею. Спробуй ще раз."; }
+  rkey.value = "";
+};
 async function load() {
   if (DEMO) return;
   try { const r = await fetch(COUNTER_URL); const j = await r.json(); show(j.groups || {}, j.goats || {}, j.total || 0, false); } catch (e) {}
