@@ -80,14 +80,18 @@ h1{font:800 clamp(26px,min(4.4vw,8vh),92px)/1.04 Unbounded,sans-serif;margin:0;t
 /* Адреса таблиці-лічильника (Google Apps Script), та сама, що в тесті. Результати на екран не виводяться,
    тут лише прихована кнопка скидання: zal.html?admin або zal.html#admin. Секретне слово перевіряє таблиця. */
 const COUNTER_URL = "https://script.google.com/macros/s/AKfycbwZTp1v8aTeMKktTBTJoix0NERS7Oz7qRrl-ETwnSJkothsSHDYtIHSOWe-HcegSkS3AQ/exec";
-/* Карусель фото кіз. Щоб замінити фото: поклади файли в папку foto/ і впиши їхні імена в PHOTOS. */
+/* Плівка з фото кіз: файли foto/01.jpg…foto/34.jpg. Порядок випадковий при кожному відкритті й після кожного повного кола. */
 const SLIDE_MS = 6000;   // за скільки мілісекунд плівка проходить один кадр
-const PHOTOS = ["antystres","avantiurystka","bez-filtriv","bos","davaite-konkurs","dedlain","drama","dzen","heneratorka","improvizatorka","kavomanka","khaos","milionerka","nahliadachka","neposydiucha","nindzia","optymistka","oskar","ostannie-slovo","panikerka","pedantka","raketa","rezhyserka","spliushka","telefonistka","tusovshchytsia","vidpustka","vynakhidnytsia","ya-tak-i-znala","ya-vse-vstyhnu","zamina"].map(n => `kozy/${n}.jpg`);
+const PHOTOS = Array.from({ length: 34 }, (_, i) => `foto/${String(i + 1).padStart(2, "0")}.jpg`);
 {
-  const order = [...PHOTOS]; for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  const stage = document.querySelector(".stage"), track = document.getElementById("track"); let k = 0, x = 0, cw = 1, last = 0;
-  const next = () => order[k++ % order.length];
-  const fill = (c, src) => { c.querySelector(".bg").style.backgroundImage = `url("${src}")`; c.querySelector("img").src = src; new Image().src = order[k % order.length]; };
+  const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const stage = document.querySelector(".stage"), track = document.getElementById("track"); let k = 0, x = 0, cw = 1, last = 0, queue = [];
+  const shown = () => [...track.querySelectorAll("img")].map(i => i.getAttribute("src"));
+  const next = () => {   // нове коло: перемішати заново, не повторюючи тих, що зараз на плівці
+    if (!queue.length) { const on = shown(); queue = shuf(PHOTOS); queue.sort((a, b) => on.includes(a) - on.includes(b)); }
+    k++; return queue.shift();
+  };
+  const fill = (c, src) => { c.querySelector(".bg").style.backgroundImage = `url("${src}")`; c.querySelector("img").src = src; if (queue[0]) new Image().src = queue[0]; };
   for (let i = 0; i < 5; i++) {   // 3 кадри видно, решта чекають за краєм
     const c = document.createElement("div"); c.className = "cell"; c.innerHTML = '<div class="card"><div class="bg"></div><img alt=""></div>';
     track.appendChild(c); fill(c, next());
