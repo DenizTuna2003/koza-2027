@@ -127,7 +127,7 @@ function simStep() {
 }
 /* Кнопка скидання: видно лише за адресою з ?admin (напр. zal.html?admin).
    Секретне слово не зберігається тут: його перевіряє Google Таблиця (див. lichylnyk.gs). */
-const ADMIN = /[?&]admin/.test(location.search);
+const ADMIN = /[?&]admin/.test(location.search) || location.hash === "#admin";
 const rst = document.getElementById("rst"), dlg = document.getElementById("dlg"), rmsg = document.getElementById("rmsg"), rkey = document.getElementById("rkey");
 if (ADMIN) rst.hidden = false;
 rst.onclick = () => { rmsg.textContent = ""; rkey.value = ""; rkey.hidden = DEMO; dlg.hidden = false; if (!DEMO) rkey.focus(); };
