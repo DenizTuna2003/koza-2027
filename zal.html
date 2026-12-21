@@ -98,7 +98,7 @@ addEventListener("resize", () => fit());
 const PRELOAD = Object.values(IMG).map(i => { const im = new Image(); im.src = `kozy/${i}_mini.jpg`; return im; });   // щоб картинки не блимали
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const grid = document.getElementById("grid");
-function show(groups, goats, total, demo) {
+function show(groups, goats, total) {
   const max = Math.max(1, ...Object.values(groups));
   grid.innerHTML = Object.entries(GROUPS).map(([g, G]) => {
     const v = groups[g] || 0, rows = G.goats.map(n => [n, goats[n] || 0]).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
@@ -110,48 +110,36 @@ function show(groups, goats, total, demo) {
   fit();
   prev = { ...goats }; Object.keys(groups).forEach(g => prev["g" + g] = groups[g]);
   document.getElementById("total").innerHTML = `Пройшли тест: <b>${total}</b>`;
-  document.getElementById("note").textContent = demo ? "Демо: результати приходять по одному, як це буде на корпоративі. Справжній лічильник ще не підключено." : "Оновлюється саме. Імен і відповідей тут немає, лише кількість кіз.";
+  document.getElementById("note").textContent = LIVE ? "Оновлюється саме. Імен і відповідей тут немає, лише кількість кіз." : "Лічильник ще не підключено, тому тут поки нулі.";
 }
-const DEMO = !COUNTER_URL || /[?&]demo/.test(location.search);
-const sim = { groups: {}, goats: {}, total: 0 };
-const ALLG = Object.entries(GROUPS).flatMap(([g, G]) => G.goats.map(n => [g, n]));
-const W8 = ALLG.map(() => 0.3 + Math.random());   // одні кози випадають частіше
-function simStep() {
-  let r = Math.random() * W8.reduce((a, b) => a + b), k = 0;
-  while ((r -= W8[k]) > 0) k++;
-  const [g, n] = ALLG[k];
-  sim.groups[g] = (sim.groups[g] || 0) + 1; sim.goats[n] = (sim.goats[n] || 0) + 1; sim.total++;
-  show(sim.groups, sim.goats, sim.total, true);
-  if (sim.total < 60) setTimeout(simStep, 900 + Math.random() * 900);
-  else setTimeout(() => { sim.groups = {}; sim.goats = {}; sim.total = 0; prev = {}; show({}, {}, 0, true); setTimeout(simStep, 2000); }, 6000);
-}
+const LIVE = !!COUNTER_URL;   // без адреси лічильника екран показує нулі
 /* Кнопка скидання: видно лише за адресою з ?admin (напр. zal.html?admin).
    Секретне слово не зберігається тут: його перевіряє Google Таблиця (див. lichylnyk.gs). */
 const ADMIN = /[?&]admin/.test(location.search) || location.hash === "#admin";
 const rst = document.getElementById("rst"), dlg = document.getElementById("dlg"), rmsg = document.getElementById("rmsg"), rkey = document.getElementById("rkey");
 if (ADMIN) rst.hidden = false;
-rst.onclick = () => { rmsg.textContent = ""; rkey.value = ""; rkey.hidden = DEMO; dlg.hidden = false; if (!DEMO) rkey.focus(); };
+rst.onclick = () => { rmsg.textContent = LIVE ? "" : "Лічильник ще не підключено, скидати нічого."; rkey.value = ""; rkey.hidden = !LIVE; dlg.hidden = false; if (LIVE) rkey.focus(); };
 document.getElementById("rno").onclick = () => { dlg.hidden = true; };
 document.getElementById("rform").onsubmit = async e => {
   e.preventDefault();
-  if (DEMO) { sim.groups = {}; sim.goats = {}; sim.total = 0; prev = {}; show({}, {}, 0, true); dlg.hidden = true; return; }
+  if (!LIVE) { dlg.hidden = true; return; }
   if (!rkey.value) { rmsg.textContent = "Введи секретне слово."; return; }
   rmsg.textContent = "Скидаю…";
   try {
     await fetch(COUNTER_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ reset: rkey.value }) });
     await new Promise(r => setTimeout(r, 2500));
     const j = await (await fetch(COUNTER_URL)).json();
-    if ((j.total || 0) === 0) { prev = {}; show({}, {}, 0, false); dlg.hidden = true; }
+    if ((j.total || 0) === 0) { prev = {}; show({}, {}, 0); dlg.hidden = true; }
     else rmsg.textContent = "Не вийшло: перевір секретне слово.";
   } catch (x) { rmsg.textContent = "Немає зв'язку з таблицею. Спробуй ще раз."; }
   rkey.value = "";
 };
 async function load() {
-  if (DEMO) return;
-  try { const r = await fetch(COUNTER_URL); const j = await r.json(); show(j.groups || {}, j.goats || {}, j.total || 0, false); } catch (e) {}
+  if (!LIVE) return;
+  try { const r = await fetch(COUNTER_URL); const j = await r.json(); show(j.groups || {}, j.goats || {}, j.total || 0); } catch (e) {}
 }
-if (DEMO) { show({}, {}, 0, true); setTimeout(simStep, 1200); }
-load(); setInterval(load, 5000);
+show({}, {}, 0);
+load(); if (LIVE) setInterval(load, 5000);
 
 const cv = document.getElementById("snow"), cx = cv.getContext("2d");
 let W, H; const fl = [];
