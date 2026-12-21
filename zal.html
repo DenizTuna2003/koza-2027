@@ -9,7 +9,7 @@
 <style>
 :root{--bg:#b3122e;--gold:#ffd34d;--ink:#2a0e14}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#fff;font:18px/1.4 Manrope,system-ui,sans-serif;min-height:100vh;overflow:hidden}
+body{margin:0;background:var(--bg);color:#fff;font:18px/1.4 Manrope,system-ui,sans-serif;height:100vh;overflow:hidden}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 main{position:relative;z-index:1;max-width:1800px;margin:0 auto;padding:2.5vh 2.5vw;display:flex;flex-direction:column;gap:2vh;height:100vh}
 header{display:flex;align-items:center;gap:3vw}
@@ -33,9 +33,9 @@ h1{font:800 clamp(26px,min(4.5vw,7vh),68px)/1.05 Unbounded,sans-serif;margin:0}
 .card.lead .bar{background:rgba(42,14,20,.15)}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.9,.3,1.1)}
 .card.lead .bar i{background:var(--ink)}
-.list{list-style:none;margin:.2vh 0 0;padding:0;display:flex;flex-direction:column;gap:.35vh;font-weight:700;font-size:clamp(12px,2.3vh,28px);line-height:1.15;min-height:0}
+.list{list-style:none;margin:.2vh 0 0;padding:0;display:flex;flex-direction:column;gap:.35vh;font-weight:700;font-size:calc(clamp(12px,2.3vh,28px) * var(--s,1));line-height:1.15;min-height:0}
 .list li{display:flex;align-items:center;gap:.7vw;white-space:nowrap}
-.list li img{width:3.1vh;height:3.1vh;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;flex:none}
+.list li img{width:calc(3.1vh * var(--s,1));height:calc(3.1vh * var(--s,1));border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;flex:none}
 .list li span{flex:1}
 .list li b{font-size:1.1em}
 .list li.new{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
@@ -70,6 +70,13 @@ const GROUPS = {
 };
 const IMG = { "Коза-Бос": "bos", "Коза-Наглядачка": "nahliadachka", "Коза-Педантка": "pedantka", "Коза-Останнє Слово": "ostannie-slovo", "Коза-Панікерка": "panikerka", "Коза-Хаос": "khaos", "Коза-Дедлайн": "dedlain", "Коза-Я-Все-Встигну": "ya-vse-vstyhnu", "Коза-Непосидюча": "neposydiucha", "Коза-Кавоманка": "kavomanka", "Коза-Дзен": "dzen", "Коза-Антистрес": "antystres", "Коза-Сплюшка": "spliushka", "Коза-Відпустка": "vidpustka", "Коза-Оптимістка": "optymistka", "Коза-Ракета": "raketa", "Коза-Генераторка": "heneratorka", "Коза-Винахідниця": "vynakhidnytsia", "Коза-Режисерка": "rezhyserka", "Коза «А давайте конкурс»": "davaite-konkurs", "Коза-Авантюристка": "avantiurystka", "Коза-Імпровізаторка": "improvizatorka", "Коза-Ніндзя": "nindzia", "Коза-Заміна": "zamina", "Коза «Я так і знала»": "ya-tak-i-znala", "Коза-Мільйонерка": "milionerka", "Коза-Тусовщиця": "tusovshchytsia", "Коза-Оскар": "oskar", "Коза-Телефоністка": "telefonistka", "Коза без фільтрів": "bez-filtriv", "Коза-Драма": "drama" };
 let prev = {};
+function fit() {   // якщо список не влазить у картку — зменшуємо шрифт і картинки, поки не влізе
+  document.querySelectorAll(".card").forEach(c => {
+    const l = c.querySelector(".list"); let s = 1; l.style.setProperty("--s", 1);
+    while (c.scrollHeight > c.clientHeight + 1 && s > 0.45) { s -= 0.05; l.style.setProperty("--s", s); }
+  });
+}
+addEventListener("resize", () => fit());
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const grid = document.getElementById("grid");
 function show(groups, goats, total, demo) {
@@ -81,6 +88,7 @@ function show(groups, goats, total, demo) {
       <div class="bar"><i style="width:${(v / max) * 100}%"></i></div>
       <ul class="list">${rows.length ? rows.map(([n, c]) => `<li class="${(prev[n] || 0) !== c ? "new" : ""}"><img src="kozy/${IMG[n] || ""}_mini.jpg" alt=""><span>${esc(n.replace(/^Коза[- ]?/, "").replace(/^без/, "Без"))}</span><b>${c}</b></li>`).join("") : `<li class="empty">Ще ніхто</li>`}</ul></div>`;
   }).join("");
+  fit();
   prev = { ...goats }; Object.keys(groups).forEach(g => prev["g" + g] = groups[g]);
   document.getElementById("total").innerHTML = `Пройшли тест: <b>${total}</b>`;
   document.getElementById("note").textContent = demo ? "Демо: результати приходять по одному, як це буде на корпоративі. Справжній лічильник ще не підключено." : "Оновлюється саме. Імен і відповідей тут немає, лише кількість кіз.";
