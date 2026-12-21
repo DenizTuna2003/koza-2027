@@ -11,32 +11,34 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:#fff;font:18px/1.4 Manrope,system-ui,sans-serif;min-height:100vh;overflow:hidden}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-main{position:relative;z-index:1;max-width:1800px;margin:0 auto;padding:3vh 2.5vw;display:flex;flex-direction:column;gap:3vh;height:100vh}
+main{position:relative;z-index:1;max-width:1800px;margin:0 auto;padding:2.5vh 2.5vw;display:flex;flex-direction:column;gap:2vh;height:100vh}
 header{display:flex;align-items:center;gap:3vw}
-header img{width:min(17vh,160px);aspect-ratio:1;border-radius:24px;border:5px solid #fff;object-fit:cover}
+header img{width:15vh;aspect-ratio:1;border-radius:24px;border:5px solid #fff;object-fit:cover}
 .hd{flex:1}
-.qr{text-align:center;width:min(27vh,240px);flex:none}
-.qrbox{background:#fff;border-radius:22px;padding:12px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 0 40px rgba(255,211,77,.6)}
+.qr{text-align:center;width:19vh;flex:none}
+.qrbox{background:#fff;border-radius:18px;padding:1vh;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 0 40px rgba(255,211,77,.6)}
 .qrbox img{width:100%;height:100%;border:0;border-radius:0;object-fit:contain}
 .qrbox span{color:#2a0e14;font-weight:700;font-size:16px;padding:8px}
-.qr p{margin:10px 0 0;font-weight:700;font-size:clamp(15px,1.4vw,22px);color:var(--gold)}
-h1{font:800 clamp(28px,min(5vw,8vh),72px)/1.05 Unbounded,sans-serif;margin:0}
-.total{font-size:clamp(18px,1.8vw,28px);opacity:.9;margin-top:8px}
+.qr p{margin:.6vh 0 0;font-weight:700;font-size:1.7vh;line-height:1.2;color:var(--gold)}
+h1{font:800 clamp(26px,min(4.5vw,7vh),68px)/1.05 Unbounded,sans-serif;margin:0}
+.total{font-size:2.6vh;opacity:.9;margin-top:.8vh}
 .total b{color:var(--gold);font-size:1.4em}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4vw;align-items:stretch}
-@media(max-aspect-ratio:4/3){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{background:rgba(255,255,255,.12);border-radius:24px;padding:2.2vh 1.1vw;display:flex;flex-direction:column;justify-content:space-between;gap:1.2vh;min-height:0;overflow:hidden;transition:transform .5s cubic-bezier(.2,1.4,.4,1),background .5s}
-.card.lead{background:var(--gold);color:var(--ink);transform:scale(1.03);box-shadow:0 0 50px rgba(255,211,77,.7)}
-.card h2{font:600 clamp(13px,min(1.1vw,2.5vh),24px)/1.15 Unbounded,sans-serif;margin:0;overflow-wrap:anywhere}
-.minis{display:flex}
-.minis{justify-content:center}
-.minis img{width:38%;aspect-ratio:1;border-radius:16px;border:3px solid #fff;object-fit:cover;margin-right:-6%}
-.num{font:800 clamp(36px,min(5.5vw,13vh),120px)/1 Unbounded,sans-serif}
-.bar{height:14px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2vh 1.6vw}
+.card{background:rgba(255,255,255,.13);border-radius:22px;padding:1.5vh 1.3vw;display:flex;flex-direction:column;gap:.9vh;min-height:0;overflow:hidden;transition:background .5s,box-shadow .5s}
+.card.lead{background:var(--gold);color:var(--ink);box-shadow:0 0 50px rgba(255,211,77,.7)}
+.ch{display:flex;align-items:baseline;justify-content:space-between;gap:1vw}
+.card h2{font:800 clamp(15px,3vh,36px)/1.1 Unbounded,sans-serif;margin:0}
+.num{font:800 clamp(24px,5vh,60px)/1 Unbounded,sans-serif}
+.bar{height:1vh;min-height:6px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;flex:none}
 .card.lead .bar{background:rgba(42,14,20,.15)}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.9,.3,1.1)}
 .card.lead .bar i{background:var(--ink)}
-.note{font-size:15px;opacity:.75;text-align:center}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4vh;font-weight:700;font-size:clamp(12px,2vh,26px);line-height:1.2;min-height:0}
+.list li{display:flex;justify-content:space-between;gap:1vw;white-space:nowrap}
+.list li span:first-child{overflow:hidden;text-overflow:ellipsis}
+.list li b{min-width:2ch;text-align:right}
+.list li.z{opacity:.55}
+.note{margin:0;font-size:1.5vh;opacity:.75;text-align:center}
 </style>
 </head>
 <body>
@@ -52,31 +54,33 @@ h1{font:800 clamp(28px,min(5vw,8vh),72px)/1.05 Unbounded,sans-serif;margin:0}
 /* Адреса того самого веб-застосунку Google Apps Script, що й у тесті (counterUrl). */
 const COUNTER_URL = "";
 const GROUPS = {
-  A: { name: "Керівна", img: ["bos", "nahliadachka", "pedantka"] },
-  B: { name: "Енергійна", img: ["panikerka", "khaos", "kavomanka"] },
-  C: { name: "Спокійна", img: ["dzen", "antystres", "spliushka"] },
-  D: { name: "Ідейна", img: ["raketa", "heneratorka", "rezhyserka"] },
-  E: { name: "Імпровізаторка", img: ["avantiurystka", "nindzia", "zamina"] },
-  F: { name: "Яскрава", img: ["milionerka", "tusovshchytsia", "oskar"] }
+  A: { name: "Керівна", goats: ["Коза-Бос", "Коза-Наглядачка", "Коза-Педантка", "Коза-Останнє Слово"] },
+  B: { name: "Енергійна", goats: ["Коза-Панікерка", "Коза-Хаос", "Коза-Дедлайн", "Коза-Я-Все-Встигну", "Коза-Непосидюча", "Коза-Кавоманка"] },
+  C: { name: "Спокійна", goats: ["Коза-Дзен", "Коза-Антистрес", "Коза-Сплюшка", "Коза-Відпустка", "Коза-Оптимістка"] },
+  D: { name: "Ідейна", goats: ["Коза-Ракета", "Коза-Генераторка", "Коза-Винахідниця", "Коза-Режисерка", "Коза «А давайте конкурс»"] },
+  E: { name: "Імпровізаторка", goats: ["Коза-Авантюристка", "Коза-Імпровізаторка", "Коза-Ніндзя", "Коза-Заміна", "Коза «Я так і знала»"] },
+  F: { name: "Яскрава", goats: ["Коза-Мільйонерка", "Коза-Тусовщиця", "Коза-Оскар", "Коза-Телефоністка", "Коза без фільтрів", "Коза-Драма"] }
 };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const grid = document.getElementById("grid");
-grid.innerHTML = Object.entries(GROUPS).map(([g, G]) => `<div class="card" id="c${g}"><div class="minis">${G.img.map(i => `<img src="kozy/${i}_mini.jpg" alt="">`).join("")}</div><h2>${G.name}</h2><div class="num" id="n${g}">0</div><div class="bar"><i id="b${g}"></i></div></div>`).join("");
-function show(groups, total, demo) {
+function show(groups, goats, total, demo) {
   const max = Math.max(1, ...Object.values(groups));
-  Object.keys(GROUPS).forEach(g => {
-    const v = groups[g] || 0;
-    document.getElementById("n" + g).textContent = v;
-    document.getElementById("b" + g).style.width = (v / max) * 100 + "%";
-    document.getElementById("c" + g).classList.toggle("lead", v === max && v > 0);
-  });
+  grid.innerHTML = Object.entries(GROUPS).map(([g, G]) => {
+    const v = groups[g] || 0, rows = G.goats.map(n => [n, goats[n] || 0]).sort((a, b) => b[1] - a[1]);
+    return `<div class="card${v === max && v > 0 ? " lead" : ""}"><div class="ch"><h2>${esc(G.name)}</h2><div class="num">${v}</div></div>
+      <div class="bar"><i style="width:${(v / max) * 100}%"></i></div>
+      <ul class="list">${rows.map(([n, c]) => `<li class="${c ? "" : "z"}"><span>${esc(n)}</span><b>${c}</b></li>`).join("")}</ul></div>`;
+  }).join("");
   document.getElementById("total").innerHTML = `Пройшли тест: <b>${total}</b>`;
   document.getElementById("note").textContent = demo ? "Це демо-цифри: лічильник ще не підключено." : "Оновлюється саме. Імен і відповідей тут немає, лише кількість кіз.";
 }
 async function load() {
   if (!COUNTER_URL) {   // демо, поки лічильник не підключено
-    const d = { A: 4, B: 9, C: 6, D: 7, E: 3, F: 8 }; show(d, 37, true); return;
+    const goats = {}, groups = {}; let t = 0, s = 7;
+    Object.entries(GROUPS).forEach(([g, G]) => { groups[g] = 0; G.goats.forEach(n => { s = (s * 37 + 11) % 97; const c = s % 4; goats[n] = c; groups[g] += c; t += c; }); });
+    show(groups, goats, t, true); return;
   }
-  try { const r = await fetch(COUNTER_URL); const j = await r.json(); show(j.groups || {}, j.total || 0, false); } catch (e) {}
+  try { const r = await fetch(COUNTER_URL); const j = await r.json(); show(j.groups || {}, j.goats || {}, j.total || 0, false); } catch (e) {}
 }
 load(); setInterval(load, 5000);
 
