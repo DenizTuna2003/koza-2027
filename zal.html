@@ -33,15 +33,15 @@ h1{font:800 clamp(26px,min(4.5vw,7vh),68px)/1.05 Unbounded,sans-serif;margin:0}
 .card.lead .bar{background:rgba(42,14,20,.15)}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.9,.3,1.1)}
 .card.lead .bar i{background:var(--ink)}
-.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4vh;font-weight:700;font-size:clamp(12px,2vh,26px);line-height:1.2;min-height:0}
+.list{list-style:none;margin:.4vh 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 1.2vw;font-weight:700;font-size:clamp(13px,2.5vh,30px);line-height:1.15;min-height:0}
 .list li{display:flex;align-items:center;gap:.7vw;white-space:nowrap}
-.list li img{width:2.9vh;height:2.9vh;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;flex:none}
-.list li span:first-child{flex:1}
+.list li img{width:4.2vh;height:4.2vh;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;flex:none}
+.list li span{flex:1}
 .list li.new{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{opacity:0;transform:translateX(-30px) scale(.8)}60%{opacity:1}}
 .card.bump .num{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes bump{40%{transform:scale(1.35)}}
-.empty{opacity:.6;font-size:2vh;font-weight:600}
+.empty{opacity:.6;font-size:2.2vh;font-weight:600;grid-column:1/-1}
 .list li span{overflow:hidden;text-overflow:ellipsis}
 .list li b{min-width:2ch;text-align:right}
 .note{margin:0;font-size:1.5vh;opacity:.75;text-align:center}
@@ -78,7 +78,7 @@ function show(groups, goats, total, demo) {
     const bump = (prev["g" + g] || 0) !== v && v > 0;
     return `<div class="card${v === max && v > 0 ? " lead" : ""}${bump ? " bump" : ""}"><div class="ch"><h2>${esc(G.name)}</h2><div class="num">${v}</div></div>
       <div class="bar"><i style="width:${(v / max) * 100}%"></i></div>
-      <ul class="list">${rows.length ? rows.map(([n, c]) => `<li class="${(prev[n] || 0) !== c ? "new" : ""}"><img src="kozy/${IMG[n] || ""}_mini.jpg" alt=""><span>${esc(n)}</span><b>${c}</b></li>`).join("") : `<li class="empty">Ще ніхто</li>`}</ul></div>`;
+      <ul class="list">${rows.length ? rows.map(([n, c]) => `<li class="${(prev[n] || 0) !== c ? "new" : ""}"><img src="kozy/${IMG[n] || ""}_mini.jpg" alt=""><span>${esc(n.replace(/^Коза[- ]?/, "").replace(/^без/, "Без"))}</span><b>${c}</b></li>`).join("") : `<li class="empty">Ще ніхто</li>`}</ul></div>`;
   }).join("");
   prev = { ...goats }; Object.keys(groups).forEach(g => prev["g" + g] = groups[g]);
   document.getElementById("total").innerHTML = `Пройшли тест: <b>${total}</b>`;
