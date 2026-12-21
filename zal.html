@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Яка ти коза в 2027? Екран для залу</title>
 <meta name="claude:search" content="A projector screen for a New Year goat personality quiz: title and a QR code with the title goat picture in the top right, and a large slideshow of funny goat photos below, on a deep red background with falling snow.">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
@@ -24,16 +27,14 @@ h1{font:800 clamp(26px,min(4.4vw,8vh),92px)/1.04 Unbounded,sans-serif;margin:0;t
 @keyframes glow{50%{box-shadow:0 0 90px rgba(255,211,77,1)}}
 .qrbox img{width:100%;height:100%;object-fit:contain}
 .qrbox span{color:var(--ink);font-weight:700}
-.stage{position:relative;border-radius:30px;overflow:hidden;background:#5e0816;border:6px solid rgba(255,255,255,.9);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
-.slide.on{opacity:1}
-.slide .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) brightness(.55) saturate(1.2)}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.slide.on img{animation:kb 7s ease-out both}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
-.dots{position:absolute;left:0;right:0;bottom:1.4vh;display:flex;justify-content:center;gap:6px;z-index:1}
-.dots i{width:.8vh;height:.8vh;min-width:6px;min-height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
-.dots i.on{background:var(--gold)}
+.stage{position:relative;overflow:hidden;min-height:0;margin:0 -2.6vw;background:#141012;box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06);transform:rotate(-1deg);--x:0px}
+.stage::before,.stage::after{content:"";position:absolute;left:0;right:0;height:5.2vh;z-index:1;background-image:repeating-linear-gradient(90deg,transparent 0 1.3vh,#efe4cf 1.3vh 3.5vh,transparent 3.5vh 4.8vh);background-size:4.8vh 46%;background-repeat:repeat-x;background-position:var(--x) center;opacity:.92}
+.stage::before{top:0}.stage::after{bottom:0}
+.track{position:absolute;top:5.2vh;bottom:5.2vh;left:0;display:flex;will-change:transform}
+.cell{flex:none;height:100%;padding:0 .7vw}
+.card{position:relative;height:100%;border-radius:8px;overflow:hidden;background:#000}
+.card .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(24px) brightness(.5) saturate(1.2)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .big{position:fixed;inset:0;z-index:7;background:rgba(20,4,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh;cursor:zoom-out}
 .big[hidden]{display:none}
 .big .q{background:#fff;border-radius:32px;padding:3vh;width:min(80vh,90vw);aspect-ratio:1;box-shadow:0 0 120px rgba(255,211,77,.9);animation:zoom .35s cubic-bezier(.2,1.4,.4,1)}
@@ -72,7 +73,7 @@ h1{font:800 clamp(26px,min(4.4vw,8vh),92px)/1.04 Unbounded,sans-serif;margin:0;t
     <img class="cover" src="kozy/tytul.jpg" alt="">
     <div class="qrbox" id="qrbox" role="button" tabindex="0" title="Збільшити QR-код"><img src="qr.png" alt="QR-код тесту" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>QR-код з'явиться тут</span></div>
   </header>
-  <div class="stage" id="stage"><div class="dots" id="dots"></div></div>
+  <div class="stage"><div class="track" id="track"></div></div>
 </main>
 <script>
 {
@@ -80,25 +81,27 @@ h1{font:800 clamp(26px,min(4.4vw,8vh),92px)/1.04 Unbounded,sans-serif;margin:0;t
    тут лише прихована кнопка скидання: zal.html?admin або zal.html#admin. Секретне слово перевіряє таблиця. */
 const COUNTER_URL = "https://script.google.com/macros/s/AKfycbwZTp1v8aTeMKktTBTJoix0NERS7Oz7qRrl-ETwnSJkothsSHDYtIHSOWe-HcegSkS3AQ/exec";
 /* Карусель фото кіз. Щоб замінити фото: поклади файли в папку foto/ і впиши їхні імена в PHOTOS. */
-const SLIDE_MS = 5000;
+const SLIDE_MS = 6000;   // за скільки мілісекунд плівка проходить один кадр
 const PHOTOS = ["antystres","avantiurystka","bez-filtriv","bos","davaite-konkurs","dedlain","drama","dzen","heneratorka","improvizatorka","kavomanka","khaos","milionerka","nahliadachka","neposydiucha","nindzia","optymistka","oskar","ostannie-slovo","panikerka","pedantka","raketa","rezhyserka","spliushka","telefonistka","tusovshchytsia","vidpustka","vynakhidnytsia","ya-tak-i-znala","ya-vse-vstyhnu","zamina"].map(n => `kozy/${n}.jpg`);
 {
   const order = [...PHOTOS]; for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  const stage = document.getElementById("stage"), dots = document.getElementById("dots");
-  const mk = () => { const d = document.createElement("div"); d.className = "slide"; d.innerHTML = '<div class="bg"></div><img alt="">'; stage.insertBefore(d, dots); return d; };
-  const A = [mk(), mk()]; let cur = 0, k = 0;
-  const N = Math.min(order.length, 40);   // точок не більше 40
-  dots.innerHTML = Array.from({ length: N }, () => "<i></i>").join("");
-  const pre = src => new Promise(ok => { const im = new Image(); im.onload = im.onerror = () => ok(src); im.src = src; });
-  async function show(i) {
-    const src = await pre(order[i % order.length]), s = A[cur = 1 - cur], o = A[1 - cur];
-    s.querySelector(".bg").style.backgroundImage = `url("${src}")`;
-    const im = s.querySelector("img"); im.src = src; im.style.animation = "none"; void im.offsetWidth; im.style.animation = "";
-    s.classList.add("on"); o.classList.remove("on");
-    [...dots.children].forEach((d, j) => d.classList.toggle("on", j === (i % order.length) % N));
-    pre(order[(i + 1) % order.length]);
+  const stage = document.querySelector(".stage"), track = document.getElementById("track"); let k = 0, x = 0, cw = 1, last = 0;
+  const next = () => order[k++ % order.length];
+  const fill = (c, src) => { c.querySelector(".bg").style.backgroundImage = `url("${src}")`; c.querySelector("img").src = src; new Image().src = order[k % order.length]; };
+  for (let i = 0; i < 5; i++) {   // 3 кадри видно, решта чекають за краєм
+    const c = document.createElement("div"); c.className = "cell"; c.innerHTML = '<div class="card"><div class="bg"></div><img alt=""></div>';
+    track.appendChild(c); fill(c, next());
   }
-  show(k); setInterval(() => show(++k), SLIDE_MS);
+  function size() { cw = stage.clientWidth / 3; [...track.children].forEach(c => c.style.width = cw + "px"); }
+  addEventListener("resize", size); size();
+  (function run(t) {   // плівка пливе безперервно: один кадр за SLIDE_MS
+    const dt = last ? Math.min(t - last, 100) : 0; last = t;
+    x -= cw * dt / SLIDE_MS;
+    if (-x >= cw) { x += cw; const c = track.firstElementChild; track.appendChild(c); fill(c, next()); }
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    stage.style.setProperty("--x", ((x - (k * cw)) % 1e6) + "px");
+    requestAnimationFrame(run);
+  })(0);
 }
 /* QR на весь екран: клік по коду, назад — клік або Esc */
 const big = document.getElementById("big"), qrbox = document.getElementById("qrbox");
